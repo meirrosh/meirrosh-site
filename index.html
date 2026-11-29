@@ -424,7 +424,7 @@ html.a-still *,html.a-still *::before,html.a-still *::after{animation:none!impor
 .mtabs{display:flex;gap:7px;overflow-x:auto;scroll-behavior:smooth;padding:6px 34px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .mtabs::-webkit-scrollbar{display:none}
 .mtabs .tab{font-size:13px;padding:4px 12px}
-.mfade{position:absolute;top:0;bottom:4px;width:44px;display:grid;place-items:center;z-index:2;transition:opacity .35s;pointer-events:auto}
+.mfade{position:absolute;top:-6px;bottom:0;width:50px;display:grid;place-items:center;z-index:2;transition:opacity .35s;pointer-events:auto;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 32%,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 32%,#000 70%,transparent 100%)}
 .mfade.r{right:0;background:linear-gradient(to left,rgba(7,8,16,.98) 40%,transparent)}
 .mfade.l{left:0;background:linear-gradient(to right,rgba(7,8,16,.98) 40%,transparent)}
 .mfade svg{width:16px;height:16px;stroke:var(--gold2);stroke-width:2.2;fill:none;filter:drop-shadow(0 0 6px rgba(217,178,95,.55))}
