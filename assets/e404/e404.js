@@ -1,0 +1,107 @@
+(function(){
+"use strict";
+/* ================= background switches ================= */
+const L=[...document.querySelectorAll("#e4bg i")],S=[...document.querySelectorAll(".sw")];let cur=-1;
+const load=i=>{const e=L[i];if(!e.style.backgroundImage)e.style.backgroundImage="url("+e.dataset.s+")"};
+addEventListener("load",()=>setTimeout(()=>L.forEach((_,i)=>load(i)),900));
+const at=(e,b)=>{const r=b.getBoundingClientRect();e.style.setProperty("--cx",(r.left+r.width/2)+"px");e.style.setProperty("--cy",(r.top+r.height/2)+"px")};
+function set(i,on){
+  S.forEach((b,j)=>b.setAttribute("aria-checked",on&&j===i));
+  const prev=cur;cur=on?i:-1;
+  if(on){const e=L[i];load(i);at(e,S[i]);e.style.zIndex=3;requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add("on")))}
+  if(prev>=0&&prev!==cur){const e=L[prev];if(on){e.style.zIndex=1;setTimeout(()=>{if(cur!==prev){e.style.transition="none";e.classList.remove("on");e.offsetWidth;e.style.transition=""}},1350)}else{at(e,S[prev]);e.classList.remove("on")}}
+}
+S.forEach((b,i)=>{
+  let sx=null,moved=false;const k=b.querySelector(".k");
+  b.addEventListener("pointerdown",e=>{sx=e.clientX;moved=false;try{b.setPointerCapture(e.pointerId)}catch(_){}});
+  b.addEventListener("pointermove",e=>{if(sx===null)return;const d=e.clientX-sx;if(Math.abs(d)>4){moved=true;b.classList.add("drag");const base=b.getAttribute("aria-checked")==="true"?37:5;k.style.left=Math.min(37,Math.max(5,base+d))+"px"}});
+  const end=()=>{if(sx===null)return;b.classList.remove("drag");if(moved){const x=parseFloat(k.style.left)||5;k.style.left="";set(i,x>21)}sx=null};
+  b.addEventListener("pointerup",end);b.addEventListener("pointercancel",end);
+  b.addEventListener("click",()=>{if(moved){moved=false;return}set(i,b.getAttribute("aria-checked")!=="true")});
+});
+
+/* ================= drawing toolkit ================= */
+const IC={
+ brush:'<path d="M14.5 4.5l5 5L10 19l-5.5 1 1-5.5z"/><path d="M12.5 6.5l5 5"/><path d="M5.5 14.5c1.5.3 3.7 2.5 4 4"/>',
+ pen:'<path d="M12 3l4.5 7.5-4.5 10.5-4.5-10.5z"/><path d="M12 13.2v7.8"/><circle cx="12" cy="11.4" r="1.4"/>',
+ pencil:'<path d="M16.8 3.8l3.4 3.4L8.6 18.8l-4.4 1 1-4.4z"/><path d="M14.6 6l3.4 3.4"/><path d="M5.2 15.4l3.4 3.4"/>',
+ marker:'<path d="M14 3.5l6.5 6.5-7 7-6.5-6.5z"/><path d="M7 10.5l-2.6 5.8 3.3 3.3 5.8-2.6"/><path d="M4.4 16.3L3 21l4.7-1.4"/>',
+ eraser:'<path d="M9 20h11"/><path d="M4.4 14.6l9.2-9.2a2 2 0 012.8 0l3.2 3.2a2 2 0 010 2.8L11 20H8.8l-4.4-4.4a.7.7 0 010-1z"/><path d="M8.6 10.4l5 5"/>',
+ undo:'<path d="M8 8.5H15a5 5 0 010 10h-4"/><path d="M11 5L7.5 8.5 11 12"/>',
+ redo:'<path d="M16 8.5H9a5 5 0 000 10h4"/><path d="M13 5l3.5 3.5L13 12"/>',
+ clear:'<path d="M5 7h14"/><path d="M9.5 7V5h5v2"/><path d="M7 7l1 12.5h8L17 7"/><path d="M10.5 10.5v6M13.5 10.5v6"/>',
+ close:'<path d="M7 7l10 10M17 7L7 17"/>'
+};
+const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+const TOOLS=[["pen","עט"],["pencil","עיפרון"],["marker","מרקר"],["eraser","מחק"]];
+const SIZES={pen:[2,4,7],pencil:[1.6,3,5],marker:[14,24,38],eraser:[14,28,48]};
+const COLORS=[["#f2d68a","זהב"],["#ffffff","לבן"],["#9db8ec","תכלת"],["#f0a6a6","ורוד"],["#9fe0c4","מנטה"],["#c9a4f0","סגול"]];
+
+const tk=document.createElement("div");tk.className="tk";tk.innerHTML=
+ `<button class="tk-fab" aria-label="כלי ציור – פתיחה" aria-expanded="false">${svg("brush")}</button>
+  <div class="tk-pan" role="toolbar" aria-label="כלי ציור">
+   <div class="tk-grip" title="גרירה" aria-hidden="true"><i></i></div>
+   ${TOOLS.map(([t,n])=>`<button class="tk-b" data-t="${t}" aria-pressed="false" aria-label="${n}">${svg(t)}<span class="tk-tip">${n}</span></button>`).join("")}
+   <span class="tk-sep"></span>
+   <div class="tk-sz">${[0,1,2].map(i=>`<button class="tk-z${i===1?" on":""}" data-z="${i}" aria-label="עובי ${["דק","בינוני","עבה"][i]}"><i style="width:${[5,9,14][i]}px;height:${[5,9,14][i]}px"></i></button>`).join("")}</div>
+   <span class="tk-sep"></span>
+   <div class="tk-cl">${COLORS.map(([c,n],i)=>`<button class="tk-c${i===0?" on":""}" data-c="${c}" style="background:${c}" aria-label="צבע ${n}"></button>`).join("")}</div>
+   <span class="tk-sep"></span>
+   <button class="tk-b" data-a="undo" aria-label="ביטול פעולה" disabled>${svg("undo")}<span class="tk-tip">ביטול</span></button>
+   <button class="tk-b" data-a="redo" aria-label="חזרה על פעולה" disabled>${svg("redo")}<span class="tk-tip">חזרה</span></button>
+   <button class="tk-b" data-a="clear" aria-label="ניקוי הכול" disabled>${svg("clear")}<span class="tk-tip">ניקוי</span></button>
+   <span class="tk-sep"></span>
+   <button class="tk-b" data-a="close" aria-label="סגירת כלי הציור">${svg("close")}<span class="tk-tip">סגירה</span></button>
+  </div>`;
+document.body.appendChild(tk);
+const cv=document.createElement("canvas");cv.id="e4cv";const lv=document.createElement("canvas");lv.id="e4live";
+document.body.append(cv,lv);
+const cx=cv.getContext("2d"),lx=lv.getContext("2d");
+let DPR=1,W=0,H=0;
+function fit(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;[cv,lv].forEach(c=>{c.width=W*DPR;c.height=H*DPR});redraw()}
+const st={tool:null,size:1,color:"#f2d68a"},strokes=[],undone=[];let live=null;
+
+/* stroke rendering (normalized coords so it survives resize) */
+function path(ctx,pts){ctx.beginPath();pts.forEach((p,i)=>{const x=p[0]*W,y=p[1]*H;if(!i)ctx.moveTo(x,y);else{const q=pts[i-1],mx=(q[0]*W+x)/2,my=(q[1]*H+y)/2;ctx.quadraticCurveTo(q[0]*W,q[1]*H,mx,my)}});if(pts.length===1)ctx.lineTo(pts[0][0]*W+.1,pts[0][1]*H)}
+function render(ctx,s){
+  ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.lineCap="round";ctx.lineJoin="round";
+  const w=SIZES[s.tool][s.size];
+  if(s.tool==="eraser"){ctx.globalCompositeOperation="destination-out";ctx.strokeStyle="#000";ctx.lineWidth=w;path(ctx,s.pts);ctx.stroke()}
+  else if(s.tool==="marker"){ctx.globalAlpha=.42;ctx.lineCap="square";ctx.strokeStyle=s.color;ctx.lineWidth=w;ctx.shadowColor=s.color;ctx.shadowBlur=6;path(ctx,s.pts);ctx.stroke()}
+  else if(s.tool==="pencil"){ctx.strokeStyle=s.color;for(let k=0;k<3;k++){ctx.globalAlpha=k?.28:.6;ctx.lineWidth=w*(k?.6:1);ctx.save();ctx.translate((k-1)*.6,(k%2?.5:-.4));path(ctx,s.pts);ctx.stroke();ctx.restore()}}
+  else{ctx.strokeStyle=s.color;ctx.lineWidth=w;ctx.shadowColor=s.color;ctx.shadowBlur=w*1.6;path(ctx,s.pts);ctx.stroke();ctx.shadowBlur=0;ctx.globalAlpha=.9;ctx.lineWidth=w*.45;ctx.strokeStyle="#fff";path(ctx,s.pts);ctx.stroke()}
+  ctx.restore();
+}
+function redraw(){cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);strokes.forEach(s=>render(cx,s));btns()}
+function liveDraw(){lx.setTransform(1,0,0,1,0,0);lx.clearRect(0,0,lv.width,lv.height);if(!live)return;
+  if(live.tool==="eraser"){redraw();const tmp={...live};render(cx,tmp)}else render(lx,live)}
+lv.addEventListener("pointerdown",e=>{if(!st.tool)return;e.preventDefault();try{lv.setPointerCapture(e.pointerId)}catch(_){}
+  live={tool:st.tool,size:st.size,color:st.color,pts:[[e.clientX/W,e.clientY/H]]};liveDraw()});
+lv.addEventListener("pointermove",e=>{if(!live)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];evs.forEach(v=>live.pts.push([v.clientX/W,v.clientY/H]));liveDraw()});
+const fin=()=>{if(!live)return;strokes.push(live);undone.length=0;live=null;lx.clearRect(0,0,lv.width,lv.height);redraw()};
+lv.addEventListener("pointerup",fin);lv.addEventListener("pointercancel",fin);
+
+/* toolbar behaviour */
+const $$=q=>[...tk.querySelectorAll(q)],btn=a=>tk.querySelector(`[data-a="${a}"]`);
+function btns(){btn("undo").disabled=!strokes.length;btn("redo").disabled=!undone.length;btn("clear").disabled=!strokes.length}
+function pick(t){st.tool=st.tool===t?null:t;$$("[data-t]").forEach(b=>{const on=b.dataset.t===st.tool;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});document.body.classList.toggle("drawing",!!st.tool)}
+$$("[data-t]").forEach(b=>b.addEventListener("click",()=>pick(b.dataset.t)));
+$$(".tk-z").forEach(b=>b.addEventListener("click",()=>{st.size=+b.dataset.z;$$(".tk-z").forEach(x=>x.classList.toggle("on",x===b));if(!st.tool)pick("pen")}));
+$$(".tk-c").forEach(b=>b.addEventListener("click",()=>{st.color=b.dataset.c;$$(".tk-c").forEach(x=>x.classList.toggle("on",x===b));if(!st.tool||st.tool==="eraser")pick("pen")}));
+btn("undo").onclick=()=>{if(strokes.length){undone.push(strokes.pop());redraw()}};
+btn("redo").onclick=()=>{if(undone.length){strokes.push(undone.pop());redraw()}};
+btn("clear").onclick=()=>{if(!strokes.length)return;undone.push(...strokes.splice(0).reverse());redraw()};
+const fab=tk.querySelector(".tk-fab");
+fab.onclick=()=>{tk.classList.add("open");fab.setAttribute("aria-expanded","true");if(!cv.width)fit();if(!st.tool)pick("pen");tk.querySelector('[data-t="pen"]').focus({preventScroll:true})};
+btn("close").onclick=()=>{if(st.tool)pick(st.tool);tk.classList.remove("open");fab.setAttribute("aria-expanded","false");fab.focus({preventScroll:true})};
+addEventListener("keydown",e=>{if(!tk.classList.contains("open"))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();(e.shiftKey?btn("redo"):btn("undo")).click()}if(e.key==="Escape"&&st.tool)pick(st.tool)});
+
+/* drag the toolbar by its grip */
+const grip=tk.querySelector(".tk-grip");let gd=null;
+grip.addEventListener("pointerdown",e=>{const r=tk.getBoundingClientRect();gd={dx:e.clientX-r.left,dy:e.clientY-r.top};try{grip.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+grip.addEventListener("pointermove",e=>{if(!gd)return;const r=tk.getBoundingClientRect();const x=Math.min(Math.max(e.clientX-gd.dx,6),innerWidth-r.width-6),y=Math.min(Math.max(e.clientY-gd.dy,6),innerHeight-r.height-6);
+  Object.assign(tk.style,{left:x+"px",top:y+"px",bottom:"auto",translate:"none"});tk.classList.toggle("r",x>innerWidth/2)});
+const gEnd=()=>gd=null;grip.addEventListener("pointerup",gEnd);grip.addEventListener("pointercancel",gEnd);
+addEventListener("resize",()=>{if(cv.width)fit()});
+fit();
+})();
