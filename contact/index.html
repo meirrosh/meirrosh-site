@@ -175,7 +175,7 @@ mm.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;
   if(!home)return; /* other pages: normal navigation */
   const cat=a.dataset.cat,go=a.dataset.go;
   if(cat!=null&&window.mrShow){e.preventDefault();mmClose(false);setTimeout(()=>window.mrShow(+cat,true),350);return}
-  if(go){e.preventDefault();mmClose(false);setTimeout(()=>{if(go==="top")scrollTo({top:0,behavior:"smooth"});else{const el=document.getElementById(go);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}},350)}});
+  if(go){e.preventDefault();mmClose(false);setTimeout(()=>{if(go==="top")scrollTo({top:0,behavior:"smooth"});else if(window.mrSec)window.mrSec(go);else{const el=document.getElementById(go);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}},350)}});
 }
 
 </script>

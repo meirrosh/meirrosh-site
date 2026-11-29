@@ -833,6 +833,26 @@ mtabs.onclick=e=>{const b=e.target.closest(".tab");if(!b)return;show(+b.dataset.
 main.onclick=e=>{const c=e.target.closest(".card");if(c)openLB(c.dataset.id)};
 const h=location.hash.slice(1),hi=SLUG.indexOf(h);
 show(hi>=0?hi:ORD[0],false);
+/* land a section just under the sticky bar (above its top line) */
+function secY(id){const el=document.getElementById(id);if(!el)return null;const nv=$("nav#works");
+  const off=innerWidth>600?nv.offsetHeight+(nv.classList.contains("sc")?0:74):(mbar.offsetHeight||56);
+  return Math.max(0,el.getBoundingClientRect().top+scrollY-(id==="works"?0:off+14))}
+let secT=0;
+window.mrSec=(id)=>{clearTimeout(secT);const y=secY(id);if(y==null)return;scrollTo({top:y,behavior:"smooth"});
+  const fix=()=>{const y2=secY(id);if(y2!=null&&Math.abs(scrollY-y2)>8)scrollTo({top:y2,behavior:"auto"})};
+  secT=setTimeout(()=>{fix();secT=setTimeout(fix,500)},900);
+  const st=()=>clearTimeout(secT);addEventListener("wheel",st,{passive:true,once:true});addEventListener("touchstart",st,{passive:true,once:true})};
+/* arriving from another page with a target (/#process, /#judaica …): land on it reliably */
+{const SEC=["works","process","about","visit","contact"];
+ if(SEC.includes(h)&&history.replaceState)history.replaceState(null,"","#"+h);
+ if(hi>=0||SEC.includes(h)){
+  if("scrollRestoration" in history)history.scrollRestoration="manual";
+  let user=false;const stop=()=>user=true;
+  ["wheel","touchstart","keydown","mousedown"].forEach(ev=>addEventListener(ev,stop,{passive:true,once:true}));
+  const land=()=>{if(user)return;const y=hi>=0?catY():secY(h);if(y!=null&&Math.abs(scrollY-y)>8)scrollTo({top:y,behavior:"auto"})};
+  requestAnimationFrame(()=>requestAnimationFrame(land));
+  addEventListener("load",()=>{land();setTimeout(land,400);setTimeout(land,1200)});
+ }}
 addEventListener("hashchange",()=>{const j=SLUG.indexOf(location.hash.slice(1));if(j>=0)show(j,true)});
 // prefetch next categories' first chunk quietly
 setTimeout(()=>ORD.forEach(i=>i!==cur&&getJ(`d/t${i}_0.json`).then(a=>a.forEach(r=>{if(!thumbs[r.id])thumbs[r.id]=url(r.d,"image/avif")})).catch(()=>{})),5000);
@@ -1046,7 +1066,7 @@ mm.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;
   if(!home)return; /* other pages: normal navigation */
   const cat=a.dataset.cat,go=a.dataset.go;
   if(cat!=null&&window.mrShow){e.preventDefault();mmClose(false);setTimeout(()=>window.mrShow(+cat,true),350);return}
-  if(go){e.preventDefault();mmClose(false);setTimeout(()=>{if(go==="top")scrollTo({top:0,behavior:"smooth"});else{const el=document.getElementById(go);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}},350)}});
+  if(go){e.preventDefault();mmClose(false);setTimeout(()=>{if(go==="top")scrollTo({top:0,behavior:"smooth"});else if(window.mrSec)window.mrSec(go);else{const el=document.getElementById(go);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}},350)}});
 }
 
 </script>
