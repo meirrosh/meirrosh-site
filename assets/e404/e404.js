@@ -45,7 +45,7 @@ const tk=document.createElement("div");tk.className="tk";tk.innerHTML=
    <span class="tk-sep"></span>
    <div class="tk-sz">${[0,1,2].map(i=>`<button class="tk-z${i===1?" on":""}" data-z="${i}" aria-label="עובי ${["דק","בינוני","עבה"][i]}"><i style="width:${[5,9,14][i]}px;height:${[5,9,14][i]}px"></i></button>`).join("")}</div>
    <span class="tk-sep"></span>
-   <div class="tk-cl">${COLORS.map(([c,n],i)=>`<button class="tk-c${i===0?" on":""}" data-c="${c}" style="background:${c}" aria-label="צבע ${n}"></button>`).join("")}</div>
+   <div class="tk-cl">${COLORS.map(([c,n],i)=>`<button class="tk-c${i===0?" on":""}" data-c="${c}" style="background:${c}" aria-label="צבע ${n}"></button>`).join("")}<button class="tk-c tk-more" aria-label="בחירת צבע מגלגל הצבעים"></button><input type="color" class="tk-pick" value="#f2d68a" tabindex="-1" aria-hidden="true"></div>
    <span class="tk-sep"></span>
    <button class="tk-b" data-a="undo" aria-label="ביטול פעולה" disabled>${svg("undo")}<span class="tk-tip">ביטול</span></button>
    <button class="tk-b" data-a="redo" aria-label="חזרה על פעולה" disabled>${svg("redo")}<span class="tk-tip">חזרה</span></button>
@@ -87,7 +87,10 @@ function btns(){btn("undo").disabled=!strokes.length;btn("redo").disabled=!undon
 function pick(t){st.tool=st.tool===t?null:t;$$("[data-t]").forEach(b=>{const on=b.dataset.t===st.tool;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});document.body.classList.toggle("drawing",!!st.tool)}
 $$("[data-t]").forEach(b=>b.addEventListener("click",()=>pick(b.dataset.t)));
 $$(".tk-z").forEach(b=>b.addEventListener("click",()=>{st.size=+b.dataset.z;$$(".tk-z").forEach(x=>x.classList.toggle("on",x===b));if(!st.tool)pick("pen")}));
-$$(".tk-c").forEach(b=>b.addEventListener("click",()=>{st.color=b.dataset.c;$$(".tk-c").forEach(x=>x.classList.toggle("on",x===b));if(!st.tool||st.tool==="eraser")pick("pen")}));
+const more=tk.querySelector(".tk-more"),pk=tk.querySelector(".tk-pick");
+more.addEventListener("click",()=>{try{pk.showPicker()}catch(_){pk.click()}});
+pk.addEventListener("input",()=>{st.color=pk.value;more.style.background=pk.value;more.dataset.c=pk.value;$$(".tk-c").forEach(x=>x.classList.toggle("on",x===more));if(!st.tool||st.tool==="eraser")pick("pen")});
+$$(".tk-c:not(.tk-more)").forEach(b=>b.addEventListener("click",()=>{st.color=b.dataset.c;$$(".tk-c").forEach(x=>x.classList.toggle("on",x===b));if(!st.tool||st.tool==="eraser")pick("pen")}));
 btn("undo").onclick=()=>{if(strokes.length){undone.push(strokes.pop());redraw()}};
 btn("redo").onclick=()=>{if(undone.length){strokes.push(undone.pop());redraw()}};
 btn("clear").onclick=()=>{if(!strokes.length)return;undone.push(...strokes.splice(0).reverse());redraw()};
