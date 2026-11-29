@@ -68,6 +68,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mini img{height:100%;width:auto;display:inline-block;transition:scale .5s;filter:drop-shadow(0 0 10px rgba(217,178,95,.15))}
 .mini:hover img{scale:1.05}
 nav.sc .mini{height:84px;opacity:1;padding-top:8px}
+@media(min-width:601px){nav#works{transition:margin-bottom .55s cubic-bezier(.2,.7,.2,1)}nav#works.sc{margin-bottom:-92px}html.a-still nav#works{transition:none}}
 nav.sc .tabs{padding-top:6px}
 nav{position:sticky;top:0;z-index:20;background:rgba(7,8,16,.86);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:16px max(3vw,10px);max-width:1400px;margin:auto}
@@ -782,6 +783,7 @@ let goT=0;
 function goCat(){clearTimeout(goT);scrollTo({top:catY(),behavior:"smooth"});
   const fix=()=>{const h=main.querySelector("h1");if(!h)return;const y=catY();if(Math.abs(scrollY-y)>8)scrollTo({top:y,behavior:"auto"})};
   goT=setTimeout(()=>{fix();goT=setTimeout(fix,500)},900)}
+{const stopFix=()=>clearTimeout(goT);addEventListener("wheel",stopFix,{passive:true});addEventListener("touchstart",stopFix,{passive:true});addEventListener("keydown",e=>{if(/Arrow|Page|Home|End|^ $/.test(e.key))stopFix()});addEventListener("mousedown",e=>{if(e.target===document.documentElement)stopFix()})}
 tabs.onclick=e=>{const b=e.target.closest(".tab");if(b)show(+b.dataset.i,true)};
 mtabs.onclick=e=>{const b=e.target.closest(".tab");if(!b)return;show(+b.dataset.i,false);goCat()};
 main.onclick=e=>{const c=e.target.closest(".card");if(c)openLB(c.dataset.id)};
