@@ -491,7 +491,7 @@ footer .fl{display:block;margin-top:8px}footer .fl a{color:#a9a6bb;font-size:.9e
 .hz{position:absolute;z-index:4;cursor:pointer;transform-origin:50% 50%;transition:transform .6s cubic-bezier(.2,.75,.2,1),opacity .45s ease;will-change:transform,opacity}
 .hz .hzi{position:absolute;inset:0;border-radius:8px;overflow:hidden;outline:1.5px solid #e3c272;outline-offset:3px;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 22px 60px rgba(0,0,0,.75),0 0 34px rgba(217,178,95,.28);background:#0c0f24}
 .hz img{width:100%;height:100%;object-fit:cover;display:block}
-.hz .hzt{position:absolute;top:50%;right:calc(100% + 22px);translate:0 -50%;width:max-content;max-width:min(320px,34vw);text-align:right;padding:14px 18px 13px;border-radius:14px;background:rgba(7,8,18,.86);border:1px solid rgba(217,178,95,.28);box-shadow:0 14px 40px rgba(0,0,0,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transition:opacity .5s .25s,translate .6s .2s cubic-bezier(.2,.75,.2,1);translate:14px -50%;pointer-events:none}
+.hz .hzt{position:absolute;top:50%;right:calc(100% + 22px);translate:0 -50%;width:max-content;max-width:min(320px,34vw);text-align:right;padding:6px 4px;opacity:0;transition:opacity .5s .25s,translate .6s .2s cubic-bezier(.2,.75,.2,1);translate:14px -50%;pointer-events:none}
 .hz.r .hzt{right:auto;left:calc(100% + 22px);text-align:left;translate:-14px -50%}
 .hz.on .hzt{opacity:1;translate:0 -50%}
 .hzt small{display:block;color:var(--gold);font-size:11px;letter-spacing:.28em;direction:ltr;text-transform:uppercase;margin-bottom:6px}
@@ -506,7 +506,8 @@ footer .fl{display:block;margin-top:8px}footer .fl a{color:#a9a6bb;font-size:.9e
 .hz.b .hzt i{margin:8px auto 7px;background:linear-gradient(90deg,transparent,#d9b25f,transparent)}
 .hzd{position:absolute;inset:0;z-index:3;background:radial-gradient(80% 80% at 50% 50%,rgba(4,5,12,.45),rgba(4,5,12,.7));opacity:0;pointer-events:none;transition:opacity .5s}
 .hzd.on{opacity:1}
-@media(max-width:600px){.hz .hzt{padding:11px 14px 10px}}
+.hz .hzt{isolation:isolate;z-index:1}.hz .hzt::before{content:"";position:absolute;inset:-46px -110px;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(4,5,12,.98),rgba(4,5,12,.96) 60%,rgba(4,5,12,.6) 82%,rgba(4,5,12,0));pointer-events:none}
+.hzt b{filter:drop-shadow(0 1px 6px rgba(0,0,0,.85))}
 @media(prefers-reduced-motion:reduce){.hz{transition:opacity .3s}}
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:50;background:rgba(4,5,10,.96);display:grid;grid-template-rows:auto 1fr auto;opacity:0;pointer-events:none;transition:opacity .45s ease}
@@ -815,7 +816,7 @@ function hzOpen(k){
   if(side)el.classList.add(side);
   Object.assign(el.style,{left:x+"px",top:y+"px",width:w+"px",height:h+"px"});
   el.setAttribute("role","button");el.tabIndex=0;el.setAttribute("aria-label",f.t+" – לחיצה נוספת לצפייה ביצירה");
-  el.innerHTML=`<div class="hzi"><img alt="" draggable="false" src="d/h/${id}.jpg"></div><div class="hzt"><small>${esc(META[ci].en)}</small><b>${esc(f.t)}</b><i></i><span>לחיצה נוספת · לצפייה ביצירה</span></div>`;
+  el.innerHTML=`<div class="hzi"><img alt="" draggable="false" src="d/h/${id}.jpg"></div><div class="hzt"><b>${esc(f.t)}</b></div>`;
   if(mob){const lt=el.querySelector(".hzt");lt.style.right="auto";lt.style.left=(W/2-x)+"px";lt.style.maxWidth=(W-32)+"px";el.classList.add("mc")}
   const k0=p.s/Math.max(w,h);el.dataset.from=`translate(${cx-(x+w/2)}px,${cy-(y+h/2)}px) scale(${k0})`;
   el.style.transform=el.dataset.from;el.style.opacity="0";hero.appendChild(el);el.offsetWidth;
