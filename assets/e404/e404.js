@@ -12,10 +12,10 @@ function set(i,on){
   if(prev>=0&&prev!==cur){const e=L[prev];if(on){e.style.zIndex=1;setTimeout(()=>{if(cur!==prev){e.style.transition="none";e.classList.remove("on");e.offsetWidth;e.style.transition=""}},1350)}else{at(e,S[prev]);e.classList.remove("on")}}
 }
 S.forEach((b,i)=>{
-  let sx=null,moved=false;const k=b.querySelector(".k");
-  b.addEventListener("pointerdown",e=>{sx=e.clientX;moved=false;try{b.setPointerCapture(e.pointerId)}catch(_){}});
-  b.addEventListener("pointermove",e=>{if(sx===null)return;const d=e.clientX-sx;if(Math.abs(d)>4){moved=true;b.classList.add("drag");const base=b.getAttribute("aria-checked")==="true"?37:5;k.style.left=Math.min(37,Math.max(5,base+d))+"px"}});
-  const end=()=>{if(sx===null)return;b.classList.remove("drag");if(moved){const x=parseFloat(k.style.left)||5;k.style.left="";set(i,x>21)}sx=null};
+  let sy=null,moved=false;const k=b.querySelector(".k");
+  b.addEventListener("pointerdown",e=>{sy=e.clientY;moved=false;try{b.setPointerCapture(e.pointerId)}catch(_){}});
+  b.addEventListener("pointermove",e=>{if(sy===null)return;const d=e.clientY-sy;if(Math.abs(d)>3){moved=true;b.classList.add("drag");const base=b.getAttribute("aria-checked")==="true"?3:23;k.style.top=Math.min(23,Math.max(3,base+d))+"px"}});
+  const end=()=>{if(sy===null)return;b.classList.remove("drag");if(moved){const y=parseFloat(k.style.top);k.style.top="";set(i,(isNaN(y)?23:y)<13)}sy=null};
   b.addEventListener("pointerup",end);b.addEventListener("pointercancel",end);
   b.addEventListener("click",()=>{if(moved){moved=false;return}set(i,b.getAttribute("aria-checked")!=="true")});
 });
