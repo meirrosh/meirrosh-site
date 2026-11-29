@@ -171,7 +171,8 @@ html.a-hc .ab-text p{color:#fff!important}
 .pvp::after{content:"";position:absolute;left:11px;top:8.5px;border:5.5px solid transparent;border-left:8px solid var(--gold2);border-right:0}
 .pv.on .pvp{opacity:0}
 .prb{position:absolute;top:calc(50% - 4px);translate:0 -50%;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid rgba(217,178,95,.4);background:rgba(7,8,16,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer;display:grid;place-items:center;transition:background .3s,opacity .3s}
-.prb:hover{background:rgba(217,178,95,.16)}
+.prb,.prb svg{transition:background .35s,border-color .35s,box-shadow .35s,stroke .35s,opacity .3s}
+@media(hover:hover){.prb:not([disabled]):hover{background:linear-gradient(135deg,#f2d68a,#d9b25f 55%,#b8893b)!important;border-color:#f2d68a;box-shadow:0 0 18px rgba(217,178,95,.35)}.prb:not([disabled]):hover svg{stroke:#070816;stroke-width:2.4}}
 .prb svg{width:18px;height:18px;fill:none;stroke:var(--gold2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .prr{right:max(1vw,6px)}.prl{left:max(1vw,6px)}
 .prb[disabled]{opacity:.25;cursor:default}
@@ -288,8 +289,8 @@ html.mm-open .mm-list>li:nth-child(1){transition-delay:.35s}html.mm-open .mm-lis
 .mm-a b{font-size:clamp(24px,2.4vw,34px);font-weight:600;line-height:1.1;transition:color .35s,letter-spacing .5s}
 .mm-a small{font-size:12.5px;letter-spacing:.28em;color:#9b98a8;direction:ltr;text-transform:uppercase}
 .mm-a:hover b,.mm-a:focus-visible b{color:#f2d68a;letter-spacing:.01em}
-.mm-tg{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(217,178,95,.45);background:transparent;color:#f2d68a;cursor:pointer;display:grid;place-items:center;transition:transform .5s,background .3s}
-.mm-tg:hover{background:rgba(217,178,95,.12)}
+.mm-tg{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(217,178,95,.45);background:transparent;color:#f2d68a;cursor:pointer;display:grid;place-items:center;transition:transform .5s,background .35s,color .35s,border-color .35s,box-shadow .35s}
+@media(hover:hover){.mm-tg:hover{background:linear-gradient(135deg,#f2d68a,#d9b25f 55%,#b8893b);border-color:#f2d68a;color:#070816;box-shadow:0 0 18px rgba(217,178,95,.35)}}
 .mm-tg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .mm-tg[aria-expanded="true"]{transform:rotate(180deg)}
 .mm-sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.7,.2,1)}
