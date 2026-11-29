@@ -56,7 +56,7 @@ const tk=document.createElement("div");tk.className="tk";tk.innerHTML=
    <span class="tk-sep"></span>
    <div class="tk-sz">${[0,1,2].map(i=>`<button class="tk-z${i===1?" on":""}" data-z="${i}" aria-label="עובי ${["דק","בינוני","עבה"][i]}"><i style="width:${[5,9,14][i]}px;height:${[5,9,14][i]}px"></i></button>`).join("")}</div>
    <span class="tk-sep"></span>
-   <div class="tk-cl">${COLORS.map(([c,n],i)=>`<button class="tk-c${i===0?" on":""}" data-c="${c}" style="background:${c}" aria-label="צבע ${n}"></button>`).join("")}<button class="tk-c tk-more" aria-label="בחירת צבע מגלגל הצבעים"></button><input type="color" class="tk-pick" value="#f2d68a" tabindex="-1" aria-hidden="true"></div>
+   <div class="tk-cl">${COLORS.map(([c,n],i)=>`<button class="tk-c${i===0?" on":""}" data-c="${c}" style="background:${c}" aria-label="צבע ${n}"></button>`).join("")}<button class="tk-c tk-more" aria-label="בחירת צבע מגלגל הצבעים"></button></div>
    <span class="tk-sep"></span>
    <button class="tk-b" data-a="undo" aria-label="ביטול פעולה" disabled>${svg("undo")}<span class="tk-tip">ביטול</span></button>
    <button class="tk-b" data-a="redo" aria-label="חזרה על פעולה" disabled>${svg("redo")}<span class="tk-tip">חזרה</span></button>
@@ -112,16 +112,38 @@ function btns(){btn("undo").disabled=!strokes.length;btn("redo").disabled=!undon
 function pick(t){st.tool=st.tool===t?null:t;$$("[data-t]").forEach(b=>{const on=b.dataset.t===st.tool;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});document.body.classList.toggle("drawing",!!st.tool)}
 $$("[data-t]").forEach(b=>b.addEventListener("click",()=>pick(b.dataset.t)));
 $$(".tk-z").forEach(b=>b.addEventListener("click",()=>{st.size=+b.dataset.z;$$(".tk-z").forEach(x=>x.classList.toggle("on",x===b));if(!st.tool)pick("pen")}));
-const more=tk.querySelector(".tk-more"),pk=tk.querySelector(".tk-pick");
-more.addEventListener("click",()=>{try{pk.showPicker()}catch(_){pk.click()}});
-pk.addEventListener("input",()=>{st.color=pk.value;more.style.background=pk.value;more.dataset.c=pk.value;$$(".tk-c").forEach(x=>x.classList.toggle("on",x===more));if(!st.tool||st.tool==="eraser")pick("pen")});
+const more=tk.querySelector(".tk-more");
+/* custom colour picker in the site's style */
+const cp=document.createElement("div");cp.className="cp";cp.setAttribute("role","dialog");cp.setAttribute("aria-label","בחירת צבע");
+cp.innerHTML='<div class="cp-sv" tabindex="0" aria-label="רוויה ובהירות"><i class="cp-dot"></i></div><div class="cp-hue" tabindex="0" aria-label="גוון"><i class="cp-hk"></i></div><div class="cp-row"><span class="cp-prev"></span><span class="cp-hex" dir="ltr"></span><button class="cp-ok">אישור</button></div>';
+document.body.appendChild(cp);
+let cH=42,cS=.55,cV=.95;
+const hsv2hex=(h,s,v)=>{const f=n=>{const k=(n+h/60)%6;return v-v*s*Math.max(0,Math.min(k,4-k,1))};return "#"+[f(5),f(3),f(1)].map(x=>Math.round(x*255).toString(16).padStart(2,"0")).join("")};
+const sv=cp.querySelector(".cp-sv"),hue=cp.querySelector(".cp-hue"),dot=cp.querySelector(".cp-dot"),hk=cp.querySelector(".cp-hk"),pv=cp.querySelector(".cp-prev"),hx=cp.querySelector(".cp-hex");
+function paint(apply){const c=hsv2hex(cH,cS,cV);sv.style.background=`linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,hsl(${cH},100%,50%))`;
+  dot.style.left=(cS*100)+"%";dot.style.top=((1-cV)*100)+"%";dot.style.background=c;hk.style.left=(cH/360*100)+"%";hk.style.background=`hsl(${cH},100%,50%)`;pv.style.background=c;hx.textContent=c.toUpperCase();
+  if(apply){st.color=c;more.style.background=c;more.dataset.c=c;$$(".tk-c").forEach(x=>x.classList.toggle("on",x===more));if(!st.tool||st.tool==="eraser")pick("pen")}}
+function drag(el,fn){el.addEventListener("pointerdown",e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(_){}const mv=ev=>{const r=el.getBoundingClientRect();fn(Math.min(1,Math.max(0,(ev.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(ev.clientY-r.top)/r.height)));paint(true)};mv(e);
+  const up=()=>{el.removeEventListener("pointermove",mv);el.removeEventListener("pointerup",up)};el.addEventListener("pointermove",mv);el.addEventListener("pointerup",up)})}
+drag(sv,(x,y)=>{cS=x;cV=1-y});drag(hue,x=>{cH=x*360});
+sv.addEventListener("keydown",e=>{const d=e.shiftKey?.1:.02;if(e.key==="ArrowRight")cS=Math.min(1,cS+d);else if(e.key==="ArrowLeft")cS=Math.max(0,cS-d);else if(e.key==="ArrowUp")cV=Math.min(1,cV+d);else if(e.key==="ArrowDown")cV=Math.max(0,cV-d);else return;e.preventDefault();paint(true)});
+hue.addEventListener("keydown",e=>{const d=e.shiftKey?20:4;if(e.key==="ArrowRight")cH=(cH+d)%360;else if(e.key==="ArrowLeft")cH=(cH-d+360)%360;else return;e.preventDefault();paint(true)});
+function cpPlace(){const r=more.getBoundingClientRect(),w=236,h=cp.offsetHeight||236;if(innerWidth<=760){const t=tk.getBoundingClientRect();cp.style.left=Math.max(8,(innerWidth-w)/2)+"px";cp.style.top=Math.max(8,t.top-h-10)+"px";return}let x=r.right+14,y=r.top+r.height/2-h/2;
+  if(x+w>innerWidth-8)x=r.left-w-14;if(x<8){x=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8);y=r.top-h-12}
+  y=Math.min(Math.max(8,y),innerHeight-h-8);cp.style.left=x+"px";cp.style.top=y+"px"}
+function cpOpen(){cp.classList.add("on");paint(false);cpPlace();sv.focus({preventScroll:true})}
+function cpClose(){cp.classList.remove("on")}
+more.addEventListener("click",e=>{e.stopPropagation();cp.classList.contains("on")?cpClose():cpOpen()});
+cp.querySelector(".cp-ok").onclick=()=>{paint(true);cpClose();more.focus({preventScroll:true})};
+document.addEventListener("pointerdown",e=>{if(cp.classList.contains("on")&&!cp.contains(e.target)&&e.target!==more)cpClose()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&cp.classList.contains("on")){cpClose();more.focus({preventScroll:true})}});
 $$(".tk-c:not(.tk-more)").forEach(b=>b.addEventListener("click",()=>{st.color=b.dataset.c;$$(".tk-c").forEach(x=>x.classList.toggle("on",x===b));if(!st.tool||st.tool==="eraser")pick("pen")}));
 btn("undo").onclick=()=>{if(strokes.length){undone.push(strokes.pop());redraw()}};
 btn("redo").onclick=()=>{if(undone.length){strokes.push(undone.pop());redraw()}};
 btn("clear").onclick=()=>{if(!strokes.length)return;undone.push(...strokes.splice(0).reverse());redraw()};
 const fab=tk.querySelector(".tk-fab");
 fab.onclick=()=>{tk.classList.add("open");fab.setAttribute("aria-expanded","true");if(!cv.width)fit();if(!st.tool)pick("pen");tk.querySelector('[data-t="pen"]').focus({preventScroll:true})};
-btn("close").onclick=()=>{if(st.tool)pick(st.tool);tk.classList.remove("open");fab.setAttribute("aria-expanded","false");fab.focus({preventScroll:true})};
+btn("close").onclick=()=>{cpClose();if(st.tool)pick(st.tool);tk.classList.remove("open");fab.setAttribute("aria-expanded","false");fab.focus({preventScroll:true})};
 addEventListener("keydown",e=>{if(!tk.classList.contains("open"))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();(e.shiftKey?btn("redo"):btn("undo")).click()}if(e.key==="Escape"&&st.tool)pick(st.tool)});
 
 /* drag the toolbar by its grip */
