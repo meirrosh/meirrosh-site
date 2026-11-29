@@ -213,3 +213,10 @@ body.t4 .e4cap span{color:#9db8ec}body.t4 .e4cap i{border-color:#9db8ec}
 .e4way a:hover{background:linear-gradient(135deg,#f6e2a6,#d9b25f 55%,#b8893b);color:#070816;border-color:#f2d68a;box-shadow:0 0 16px rgba(217,178,95,.4)}
 .e4way a:active{transform:scale(.95)}
 .e4h a{border-bottom:0}
+@media(max-width:760px){
+ .e4cap,body.t1 .e4cap{flex-direction:column;gap:7px;white-space:nowrap}
+ .e4cap i{display:none}
+ .e4cap b{font-size:14px}
+ .e4cap span{font-size:9.5px;letter-spacing:.3em}
+}
+@media(max-width:760px){body.t1 .e4cap{bottom:calc(var(--w)*-.66)}body.t1 .e4n{margin-bottom:calc(var(--w)*.72)}}
