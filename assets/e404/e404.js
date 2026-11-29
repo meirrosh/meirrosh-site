@@ -115,7 +115,7 @@ $$(".tk-z").forEach(b=>b.addEventListener("click",()=>{st.size=+b.dataset.z;$$("
 const more=tk.querySelector(".tk-more");
 /* custom colour picker in the site's style */
 const cp=document.createElement("div");cp.className="cp";cp.setAttribute("role","dialog");cp.setAttribute("aria-label","בחירת צבע");
-cp.innerHTML='<div class="cp-sv" tabindex="0" aria-label="רוויה ובהירות"><i class="cp-dot"></i></div><div class="cp-hue" tabindex="0" aria-label="גוון"><i class="cp-hk"></i></div><div class="cp-row"><span class="cp-prev"></span><span class="cp-hex" dir="ltr"></span><button class="cp-ok">אישור</button></div>';
+cp.innerHTML='<div class="cp-sv" tabindex="0" aria-label="רוויה ובהירות"><i class="cp-dot"></i></div><div class="cp-hue" tabindex="0" aria-label="גוון"><i class="cp-hk"></i></div><div class="cp-row"><span class="cp-prev"></span><span class="cp-hex" dir="ltr"></span></div>';
 document.body.appendChild(cp);
 let cH=42,cS=.55,cV=.95;
 const hsv2hex=(h,s,v)=>{const f=n=>{const k=(n+h/60)%6;return v-v*s*Math.max(0,Math.min(k,4-k,1))};return "#"+[f(5),f(3),f(1)].map(x=>Math.round(x*255).toString(16).padStart(2,"0")).join("")};
@@ -134,7 +134,6 @@ function cpPlace(){const r=more.getBoundingClientRect(),w=236,h=cp.offsetHeight|
 function cpOpen(){cp.classList.add("on");paint(false);cpPlace();sv.focus({preventScroll:true})}
 function cpClose(){cp.classList.remove("on")}
 more.addEventListener("click",e=>{e.stopPropagation();cp.classList.contains("on")?cpClose():cpOpen()});
-cp.querySelector(".cp-ok").onclick=()=>{paint(true);cpClose();more.focus({preventScroll:true})};
 document.addEventListener("pointerdown",e=>{if(cp.classList.contains("on")&&!cp.contains(e.target)&&e.target!==more)cpClose()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&cp.classList.contains("on")){cpClose();more.focus({preventScroll:true})}});
 $$(".tk-c:not(.tk-more)").forEach(b=>b.addEventListener("click",()=>{st.color=b.dataset.c;$$(".tk-c").forEach(x=>x.classList.toggle("on",x===b));if(!st.tool||st.tool==="eraser")pick("pen")}));

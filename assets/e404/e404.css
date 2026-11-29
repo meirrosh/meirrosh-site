@@ -120,7 +120,7 @@ body.drawing #e4live{pointer-events:auto;cursor:crosshair;touch-action:none}
 .cp-sv:focus-visible,.cp-hue:focus-visible{outline:2px solid #f2d68a}
 .cp-row{display:flex;align-items:center;gap:10px;margin-top:14px}
 .cp-prev{width:30px;height:30px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 0 0 3px rgba(217,178,95,.35)}
-.cp-hex{flex:1;font:500 12.5px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:#d9c8a0;text-align:left}
+.cp-hex{flex:1;font-family:Disc,Arial,sans-serif;font-size:14px;font-weight:500;letter-spacing:.14em;color:#e3c272;text-align:left}
 .cp-ok{flex:none;height:32px;padding:0 16px;border-radius:999px;border:1px solid #f2d68a;background:transparent;color:#f2d68a;font:600 13px/1 inherit;font-family:inherit;cursor:pointer;transition:background .3s,color .3s,box-shadow .3s,transform .2s}
 .cp-ok:hover{background:linear-gradient(135deg,#f6e2a6,#d9b25f 55%,#b8893b);color:#070816;box-shadow:0 0 16px rgba(217,178,95,.4)}
 .cp-ok:active{transform:scale(.94)}
