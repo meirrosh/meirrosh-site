@@ -8,11 +8,15 @@ const at=(e,b)=>{const r=b.getBoundingClientRect();e.style.setProperty("--cx",(r
 /* ---- themes: layout + 404 style per switch ---- */
 const IN=document.querySelector(".e4in"),DP=[0,1,2].map(i=>[...document.querySelectorAll(`#e4svg use[data-d="${i}"]`)]);
 const C=[0,1,2].map(i=>{try{const b=DP[i][0].getBBox();return [b.x+b.width/2,b.y+b.height/2]}catch(_){return [0,0]}});
-const POSE={0:[[0,0,0],[0,0,0],[0,0,0]],1:[[0,0,0],[0,0,0],[0,0,0]],2:[[-9,0,-10],[7,0,6],[-5,0,-4]],3:[[0,-70,-6],[12,55,0],[-4,-15,3]],4:[[0,0,0],[0,0,0],[0,0,0]]};
+const BX=document.getElementById("e4svg").dataset.box.split(" ").map(Number);
+/* pose per digit: [rotate°, dx, dy, scale] */
+const stack=i=>{const s=1;return [0,(BX[0]+BX[2]/2)-C[i][0],(BX[1]+BX[3]/2+(i-1)*BX[3]*1.08)-C[i][1],s]};
+const POSE={0:[[0,0,0,1],[0,0,0,1],[0,0,0,1]],1:[0,1,2].map(stack),2:[[-9,0,0,1],[7,0,0,1],[-5,0,0,1]],3:[[-6,0,-70,1],[0,0,0,1],[3,0,-15,1]],4:[[0,0,0,1],[0,0,0,1],[0,0,0,1]]};
 let pose=POSE[0].map(r=>r.slice()),tw=0;
 function poseTo(t){const from=pose.map(r=>r.slice()),to=POSE[t],t0=performance.now();cancelAnimationFrame(tw);
-  const step=now=>{let k=Math.min(1,(now-t0)/750);k=1-Math.pow(1-k,3);
-    DP.forEach((us,i)=>{const r=from[i].map((v,j)=>v+(to[i][j]-v)*k);pose[i]=r;const tf=`translate(0 ${r[1]}) rotate(${r[0]} ${C[i][0]} ${C[i][1]+r[2]})`;us.forEach(u=>u.setAttribute("transform",tf))});
+  const step=now=>{let k=Math.min(1,(now-t0)/800);k=1-Math.pow(1-k,3);
+    DP.forEach((us,i)=>{const r=from[i].map((v,j)=>v+(to[i][j]-v)*k);pose[i]=r;const [cx,cy]=C[i];
+      const tf=`translate(${cx+r[1]} ${cy+r[2]}) rotate(${r[0]}) scale(${r[3]}) translate(${-cx} ${-cy})`;us.forEach(u=>u.setAttribute("transform",tf))});
     if(k<1)tw=requestAnimationFrame(step)};tw=requestAnimationFrame(step)}
 let th=0;
 function theme(t){if(t===th)return;th=t;IN.classList.add("swap");

@@ -155,18 +155,14 @@ body.sampling,body.sampling *{cursor:crosshair!important}
 .e4n .bp line{stroke:#9db8ec;stroke-width:2;stroke-dasharray:10 12;opacity:.45}
 .e4n .b,.e4n .g{transition:stroke .6s,fill .6s,opacity .6s}
 
-/* 1 · tech glitch: centred stack, chromatic split, all digits hollow */
-body.t1 .e4in{flex-direction:column;gap:22px}
-body.t1 .e4n{flex-basis:auto;width:min(600px,92vw)}
-body.t1 .e4p{text-align:center;width:auto}
-body.t1 .e4s{justify-content:center;align-items:center}
-body.t1 .e4n .b{--zf:#0a0b18;stroke:#e9d6a4}
-body.t1 .e4n .gr,body.t1 .e4n .gb{opacity:.75;fill:none;stroke-width:7}
-body.t1 .e4n .gr{stroke:#f0a6a6;animation:glR 3.2s steps(1) infinite}
-body.t1 .e4n .gb{stroke:#9db8ec;animation:glB 3.2s steps(1) infinite}
-@keyframes glR{0%{transform:translate(-22px,0)}12%{transform:translate(-44px,10px)}14%{transform:translate(-22px,0)}58%{transform:translate(-12px,-8px)}61%{transform:translate(-22px,0)}}
-@keyframes glB{0%{transform:translate(22px,0)}12%{transform:translate(40px,-10px)}14%{transform:translate(22px,0)}58%{transform:translate(10px,8px)}61%{transform:translate(22px,0)}}
-
+/* 1 · tech: digits stacked, technical grid, one digit fully drawn */
+body.t1 .e4n{--w:min(520px,46vw);flex:0 0 auto;width:var(--w);margin-block:calc(var(--w)*.36);position:relative;isolation:isolate}
+body.t1 .e4n::before{content:"";position:absolute;left:30%;right:30%;top:calc(var(--w)*-.4);bottom:calc(var(--w)*-.4);z-index:-1;border:1px dashed rgba(217,178,95,.38);border-radius:4px;
+  background:repeating-linear-gradient(0deg,rgba(217,178,95,.14) 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,rgba(217,178,95,.14) 0 1px,transparent 1px 24px)}
+body.t1 .e4cap{position:absolute;left:0;right:0;bottom:calc(var(--w)*-.5)}
+body.t1 .e4n .b{stroke:#e3c272;stroke-width:5;stroke-dasharray:24 10;fill:rgba(10,11,24,.85);--zf:url(#e4gold)}
+body.t1 .e4n .b use[data-d="1"]{stroke-dasharray:none}
+body.t1 .e4cap{flex-wrap:wrap;white-space:normal}
 /* 2 · everyday mishaps: mirrored layout, digits tumble */
 body.t2 .e4in{flex-direction:row-reverse}
 
@@ -189,6 +185,7 @@ body.t4 .e4p h2 em{background:none;color:#dbe6ff;-webkit-text-fill-color:#dbe6ff
 body.t4 .e4cap span{color:#9db8ec}body.t4 .e4cap i{border-color:#9db8ec}
 @media(max-width:760px){
  body.t2 .e4in{flex-direction:column}
- body.t1 .e4p,body.t3 .e4p{width:min(320px,86vw)}
+ body.t3 .e4p{width:min(320px,86vw)}
+ body.t1 .e4n{--w:min(330px,80vw);margin-bottom:calc(var(--w)*.56)}
 }
-@media(prefers-reduced-motion:reduce){body.t1 .e4n .gr,body.t1 .e4n .gb{animation:none}}
+
