@@ -33,8 +33,8 @@ const IC={
  close:'<path d="M7 7l10 10M17 7L7 17"/>'
 };
 const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
-const TOOLS=[["pen","עט"],["pencil","עיפרון"],["marker","מרקר"],["eraser","מחק"]];
-const SIZES={pen:[2,4,7],pencil:[1.6,3,5],marker:[14,24,38],eraser:[14,28,48]};
+const TOOLS=[["pen","עט קליגרפי"],["pencil","עיפרון"],["marker","מרקר"],["eraser","מחק"]];
+const SIZES={pen:[6,11,18],pencil:[1.6,3,5],marker:[14,24,38],eraser:[14,28,48]};
 const COLORS=[["#f2d68a","זהב"],["#ffffff","לבן"],["#9db8ec","תכלת"],["#f0a6a6","ורוד"],["#9fe0c4","מנטה"],["#c9a4f0","סגול"]];
 
 const tk=document.createElement("div");tk.className="tk";tk.innerHTML=
@@ -61,15 +61,29 @@ let DPR=1,W=0,H=0;
 function fit(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;[cv,lv].forEach(c=>{c.width=W*DPR;c.height=H*DPR});redraw()}
 const st={tool:null,size:1,color:"#f2d68a"},strokes=[],undone=[];let live=null;
 
-/* stroke rendering (normalized coords so it survives resize) */
-function path(ctx,pts){ctx.beginPath();pts.forEach((p,i)=>{const x=p[0]*W,y=p[1]*H;if(!i)ctx.moveTo(x,y);else{const q=pts[i-1],mx=(q[0]*W+x)/2,my=(q[1]*H+y)/2;ctx.quadraticCurveTo(q[0]*W,q[1]*H,mx,my)}});if(pts.length===1)ctx.lineTo(pts[0][0]*W+.1,pts[0][1]*H)}
+/* stroke rendering (normalized coords so it survives resize) + smoothing */
+function rdp(P,eps){if(P.length<3)return P;let dmax=0,idx=0;const [ax,ay]=P[0],[bx,by]=P[P.length-1],dx=bx-ax,dy=by-ay,L=Math.hypot(dx,dy)||1;
+  for(let i=1;i<P.length-1;i++){const d=Math.abs(dy*P[i][0]-dx*P[i][1]+bx*ay-by*ax)/L;if(d>dmax){dmax=d;idx=i}}
+  if(dmax>eps){const l=rdp(P.slice(0,idx+1),eps),r=rdp(P.slice(idx),eps);return l.slice(0,-1).concat(r)}return [P[0],P[P.length-1]]}
+function chaikin(P,n){for(let k=0;k<n;k++){if(P.length<3)return P;const Q=[P[0]];for(let i=0;i<P.length-1;i++){const [x0,y0]=P[i],[x1,y1]=P[i+1];Q.push([x0*.75+x1*.25,y0*.75+y1*.25],[x0*.25+x1*.75,y0*.25+y1*.75])}Q.push(P[P.length-1]);P=Q}return P}
+function smooth(pts,eps){let P=pts.map(p=>[p[0]*W,p[1]*H]);const D=[P[0]];for(const q of P){const l=D[D.length-1];if(Math.hypot(q[0]-l[0],q[1]-l[1])>=1.5)D.push(q)}
+  if(D.length>1&&D[D.length-1]!==P[P.length-1])D.push(P[P.length-1]);
+  /* moving average to calm hand jitter (ends stay put) */
+  const k=4,A=D.map((p,i)=>{if(i<1||i>D.length-2)return p;let sx=0,sy=0,n=0;for(let j=Math.max(0,i-k);j<=Math.min(D.length-1,i+k);j++){sx+=D[j][0];sy+=D[j][1];n++}return [sx/n,sy/n]});
+  return chaikin(rdp(A,eps),3)}
+function line(ctx,P){ctx.beginPath();ctx.moveTo(P[0][0],P[0][1]);if(P.length===1)ctx.lineTo(P[0][0]+.1,P[0][1]);for(let i=1;i<P.length;i++)ctx.lineTo(P[i][0],P[i][1])}
+const NIB=[Math.cos(-Math.PI/4),Math.sin(-Math.PI/4)];
 function render(ctx,s){
   ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.lineCap="round";ctx.lineJoin="round";
   const w=SIZES[s.tool][s.size];
-  if(s.tool==="eraser"){ctx.globalCompositeOperation="destination-out";ctx.strokeStyle="#000";ctx.lineWidth=w;path(ctx,s.pts);ctx.stroke()}
-  else if(s.tool==="marker"){ctx.globalAlpha=.42;ctx.lineCap="square";ctx.strokeStyle=s.color;ctx.lineWidth=w;ctx.shadowColor=s.color;ctx.shadowBlur=6;path(ctx,s.pts);ctx.stroke()}
-  else if(s.tool==="pencil"){ctx.strokeStyle=s.color;for(let k=0;k<3;k++){ctx.globalAlpha=k?.28:.6;ctx.lineWidth=w*(k?.6:1);ctx.save();ctx.translate((k-1)*.6,(k%2?.5:-.4));path(ctx,s.pts);ctx.stroke();ctx.restore()}}
-  else{ctx.strokeStyle=s.color;ctx.lineWidth=w;ctx.shadowColor=s.color;ctx.shadowBlur=w*1.6;path(ctx,s.pts);ctx.stroke();ctx.shadowBlur=0;ctx.globalAlpha=.9;ctx.lineWidth=w*.45;ctx.strokeStyle="#fff";path(ctx,s.pts);ctx.stroke()}
+  if(s.tool==="eraser"){const P=smooth(s.pts,1.5);ctx.globalCompositeOperation="destination-out";ctx.strokeStyle="#000";ctx.lineWidth=w;line(ctx,P);ctx.stroke()}
+  else if(s.tool==="marker"){const P=smooth(s.pts,3.2);ctx.globalAlpha=.4;ctx.strokeStyle=s.color;ctx.lineWidth=w;ctx.shadowColor=s.color;ctx.shadowBlur=5;line(ctx,P);ctx.stroke()}
+  else if(s.tool==="pencil"){const P=smooth(s.pts,2.4);ctx.strokeStyle=s.color;ctx.globalAlpha=.75;ctx.lineWidth=w;line(ctx,P);ctx.stroke();ctx.globalAlpha=.22;ctx.lineWidth=w*2.1;line(ctx,P);ctx.stroke()}
+  else{ /* calligraphy pen: broad nib at 45° */
+    const P=smooth(s.pts,1.6),hx=NIB[0]*w/2,hy=NIB[1]*w/2;ctx.fillStyle=s.color;ctx.strokeStyle=s.color;ctx.shadowColor=s.color;ctx.shadowBlur=3;
+    ctx.beginPath();if(P.length===1){const [x,y]=P[0];ctx.moveTo(x+hx,y+hy);ctx.lineTo(x-hx,y-hy);ctx.lineWidth=1.4;ctx.stroke()}
+    for(let i=1;i<P.length;i++){const [ax,ay]=P[i-1],[bx,by]=P[i];ctx.moveTo(ax+hx,ay+hy);ctx.lineTo(bx+hx,by+hy);ctx.lineTo(bx-hx,by-hy);ctx.lineTo(ax-hx,ay-hy);ctx.closePath()}
+    ctx.fill("nonzero");ctx.shadowBlur=0;ctx.lineWidth=.9;line(ctx,P);ctx.stroke()}
   ctx.restore();
 }
 function redraw(){cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);strokes.forEach(s=>render(cx,s));btns()}
