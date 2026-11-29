@@ -451,4 +451,5 @@ footer .fl{display:block;margin-top:8px}footer .fl a{color:#a9a6bb;font-size:.9e
 @media(max-width:600px){.pbar{min-height:62px}.pbar .home img{height:46px}.pbar .back{font-size:12px;padding:6px 10px}}
 .ptitle{max-width:1400px;margin:0 auto;padding:clamp(30px,5vw,60px) max(4vw,14px) 0;text-align:center}
 .ptitle h1{margin:0;font-size:clamp(30px,4.4vw,52px);font-weight:600;background:linear-gradient(100deg,#b8893b,#f2d68a 45%,#d9b25f 70%,#a8792f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ptitle.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;padding:0}
 .ptitle p{margin:8px 0 0;color:var(--mute);letter-spacing:.3em;font-size:12.5px;direction:ltr}
