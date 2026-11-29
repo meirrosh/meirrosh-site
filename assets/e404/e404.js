@@ -20,6 +20,17 @@ S.forEach((b,i)=>{
   b.addEventListener("click",()=>{if(moved){moved=false;return}set(i,b.getAttribute("aria-checked")!=="true")});
 });
 
+/* ================= spotlight on the gold digits ================= */
+(function(){const svg=document.getElementById("e4svg"),g=document.getElementById("e4spot");if(!svg||!g)return;
+  const [bx,by,bw,bh]=svg.dataset.box.split(" ").map(Number);let tx=bx+bw/2,ty=by+bh/2,x=tx,y=ty,last=-1e9,t0=performance.now();
+  const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const m=svg.getScreenCTM();if(!m)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());tx=p.x;ty=p.y;last=performance.now()},{passive:true});
+  function tick(now){
+    if(now-last>2600){const t=(now-t0)/1000;tx=bx+bw*(.5+.42*Math.sin(t*.23));ty=by+bh*(.5+.38*Math.sin(t*.31+1.2))}
+    const k=now-last>2600?.025:.09;x+=(tx-x)*k;y+=(ty-y)*k;g.setAttribute("cx",x.toFixed(1));g.setAttribute("cy",y.toFixed(1));
+    if(!still)requestAnimationFrame(tick)}
+  requestAnimationFrame(tick)})();
+
 /* ================= drawing toolkit ================= */
 const IC={
  brush:'<path d="M14.5 4.5l5 5L10 19l-5.5 1 1-5.5z"/><path d="M12.5 6.5l5 5"/><path d="M5.5 14.5c1.5.3 3.7 2.5 4 4"/>',
