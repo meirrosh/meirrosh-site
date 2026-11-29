@@ -197,11 +197,12 @@ body.t4 .e4cap span{color:#9db8ec}body.t4 .e4cap i{border-color:#9db8ec}
 .e4home:hover{background:linear-gradient(135deg,#f6e2a6,#d9b25f 55%,#b8893b);color:#070816;border-color:#f2d68a;box-shadow:0 0 18px rgba(217,178,95,.4)}
 .e4home:active{transform:scale(.95)}
 .e4home:focus-visible{outline:2px solid #f2d68a;outline-offset:3px}
-.e4home .ar{position:absolute;top:50%;width:9px;height:9px;margin-top:-5px;border-top:1px solid rgba(217,178,95,.75);border-left:1px solid rgba(217,178,95,.75);opacity:.7}
-.e4home .ar.r{right:-26px;transform:rotate(135deg);animation:arR 5s ease-in-out infinite}
-.e4home .ar.l{left:-26px;transform:rotate(-45deg);animation:arL 5s ease-in-out infinite}
-@keyframes arR{0%,82%,100%{translate:0 0}90%{translate:-5px 0}}
-@keyframes arL{0%,82%,100%{translate:0 0}90%{translate:5px 0}}
+.e4home .ar{position:absolute;top:50%;width:9px;height:9px;margin-top:-5px;border-top:1px solid #e3c272;border-left:1px solid #e3c272;opacity:0;pointer-events:none}
+.e4home .ar.r{right:-30px;transform:rotate(-45deg);animation:arR 5s ease-in-out infinite}
+.e4home .ar.l{left:-30px;transform:rotate(135deg);animation:arL 5s ease-in-out infinite}
+@keyframes arR{0%,70%{opacity:0;translate:10px 0}80%{opacity:.85}92%{opacity:.85;translate:-12px 0}100%{opacity:0;translate:-16px 0}}
+@keyframes arL{0%,70%{opacity:0;translate:-10px 0}80%{opacity:.85}92%{opacity:.85;translate:12px 0}100%{opacity:0;translate:16px 0}}
+.e4h.open .e4home .ar{animation:none}
 @media(prefers-reduced-motion:reduce){.e4home .ar{animation:none}}
 .e4h.open .e4home{display:none}
 .e4way{display:inline-flex;gap:10px;justify-content:center}
