@@ -674,6 +674,7 @@ function buildWall(){
   for(const p of tiles){const g=Math.max(1,p.s*.04),sx=(p.k%25)*64,sy=Math.floor(p.k/25)*64;f.drawImage(sprite,sx,sy,64,64,p.x+g/2,p.y+g/2,p.s-g,p.s-g)}
   tmp=tmp||document.createElement("canvas");
 }
+let touchSpot=false;
 function startWall(){
   if(wallOn||!sprite||!sprite.complete)return;
   wallOn=true;cv.style.display="";cv.classList.add("wall");buildWall();wa=0;wallKick();
@@ -683,7 +684,7 @@ function tileAt(x,y){for(const p of tiles)if(x>=p.x&&x<p.x+p.s&&y>=p.y&&y<p.y+p.
 function wallFrame(){
   wraf=0;
   px+=(mx-px)*.16;py+=(my-py)*.16;inten+=(target-inten)*.075;wa+=(1-wa)*.035;
-  const R=Math.max(150,Math.min(270,Math.min(WW,WH)*.26));
+  const R=touchSpot?Math.max(80,Math.min(130,Math.min(WW,WH)*.2)):Math.max(150,Math.min(270,Math.min(WW,WH)*.26));
   ctx.clearRect(0,0,WW,WH);
   ctx.globalAlpha=.1*wa;ctx.drawImage(fullC,0,0,WW,WH);ctx.globalAlpha=1;
   // hovered-tile scale easing
@@ -711,7 +712,7 @@ function wallFrame(){
 function inLogo(x,y){const r=logo.getBoundingClientRect();if(!logo.classList.contains("on"))return false;
   const u=(x-r.left)/r.width,v=(y-r.top)/r.height;return u>.15&&u<.85&&v>.26&&v<.82}
 hero.addEventListener("pointermove",e=>{
-  if(e.pointerType!=="mouse")return;
+  if(e.pointerType!=="mouse")return;touchSpot=false;
   const hr=hero.getBoundingClientRect(),x=e.clientX-hr.left,y=e.clientY-hr.top;
   const onLogo=inLogo(e.clientX,e.clientY);
   logo.classList.toggle("hov",onLogo);
@@ -720,6 +721,10 @@ hero.addEventListener("pointermove",e=>{
   if(inten<.02&&target===0){px=x;py=y}
   mx=x;my=y;target=onLogo?0:1;wallKick();
 });
+function tSpot(e){if(!wallOn||!e.touches||!e.touches.length)return;const hr=hero.getBoundingClientRect(),c=e.touches[0],x=c.clientX-hr.left,y=c.clientY-hr.top;
+  if(y<0||y>hr.height)return;touchSpot=true;if(inten<.02){px=x;py=y}mx=x;my=y;target=inLogo(c.clientX,c.clientY)?0:1;wallKick()}
+hero.addEventListener("touchstart",tSpot,{passive:true});hero.addEventListener("touchmove",tSpot,{passive:true});
+hero.addEventListener("touchend",()=>{target=0;if(wallOn)wallKick()},{passive:true});hero.addEventListener("touchcancel",()=>{target=0;if(wallOn)wallKick()},{passive:true});
 hero.addEventListener("pointerleave",()=>{logo.classList.remove("hov");target=0;if(wallOn)wallKick()});
 
 /* ---------- small logo in the sticky bar ---------- */
@@ -874,7 +879,7 @@ function srFill(){srl.querySelectorAll(".st:not(.ok)").forEach(s=>{const id=s.pa
 let st=0;srq.addEventListener("input",()=>{clearTimeout(st);st=setTimeout(srRun,120)});
 function srPlace(b){const r=b.getBoundingClientRect();srp.style.top=Math.round(r.bottom+8)+"px";if(innerWidth>600)srp.style.left=Math.max(12,Math.round(r.left))+"px";else srp.style.left=""}
 let opener=null;
-function srOpen(b){opener=b;srPlace(b);srp.hidden=false;srp.offsetWidth;srp.classList.add("on");sbtns.forEach(x=>x.setAttribute("aria-expanded","true"));setTimeout(()=>srq.focus(),60)}
+function srOpen(b){opener=b;srq.value="";lastQ="";srl.innerHTML="";srh.textContent="הקלידו לפחות 3 אותיות";srPlace(b);srp.hidden=false;srp.offsetWidth;srp.classList.add("on");sbtns.forEach(x=>x.setAttribute("aria-expanded","true"));setTimeout(()=>srq.focus(),60)}
 function srClose(back){srp.classList.remove("on");sbtns.forEach(x=>x.setAttribute("aria-expanded","false"));setTimeout(()=>{if(!srp.classList.contains("on"))srp.hidden=true},400);if(back&&opener)opener.focus()}
 sbtns.forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();srp.classList.contains("on")?srClose(true):srOpen(b)}));
 $("#srx").onclick=()=>srClose(true);
