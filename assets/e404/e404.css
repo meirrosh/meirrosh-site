@@ -138,3 +138,7 @@ body.sampling,body.sampling *{cursor:crosshair!important}
 /* soft shade behind the heading + switches so they read over any background */
 .e4p{position:relative}
 .e4p::before{content:"";position:absolute;inset:-50px -70px;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(6,7,16,.78),rgba(6,7,16,.5) 55%,rgba(6,7,16,0));pointer-events:none}
+
+.e4cap{margin:14px 0 0;text-align:center;font-size:clamp(14px,1.25vw,16px);font-weight:300;color:#cfc8d8;letter-spacing:.02em}
+.e4cap span{display:block;margin-top:6px;font-size:10.5px;letter-spacing:.32em;color:var(--gold);direction:ltr;font-weight:400;padding-left:.32em}
+@media(max-width:760px){.e4cap{margin-top:10px}.e4cap span{font-size:9.5px;letter-spacing:.2em;padding-left:.2em;white-space:nowrap}}
