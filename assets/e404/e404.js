@@ -24,6 +24,7 @@ function theme(t){if(t===th)return;th=t;IN.classList.add("swap");
 function set(i,on){
   S.forEach((b,j)=>b.setAttribute("aria-checked",on&&j===i));
   const prev=cur;cur=on?i:-1;theme(on?i+1:0);
+  {const h=document.querySelector(".e4h"),w=document.getElementById("e4way"),hb=document.querySelector(".e4home");if(h&&h.classList.contains("open")){h.classList.remove("open");w.hidden=true;hb.setAttribute("aria-expanded","false")}}
   if(on){const e=L[i];load(i);at(e,S[i]);e.style.zIndex=3;requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add("on")))}
   if(prev>=0&&prev!==cur){const e=L[prev];if(on){e.style.zIndex=1;setTimeout(()=>{if(cur!==prev){e.style.transition="none";e.classList.remove("on");e.offsetWidth;e.style.transition=""}},1350)}else{at(e,S[prev]);e.classList.remove("on")}}
 }
