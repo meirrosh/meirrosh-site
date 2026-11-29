@@ -115,7 +115,7 @@ $$(".tk-z").forEach(b=>b.addEventListener("click",()=>{st.size=+b.dataset.z;$$("
 const more=tk.querySelector(".tk-more");
 /* custom colour picker in the site's style */
 const cp=document.createElement("div");cp.className="cp";cp.setAttribute("role","dialog");cp.setAttribute("aria-label","בחירת צבע");
-cp.innerHTML='<div class="cp-sv" tabindex="0" aria-label="רוויה ובהירות"><i class="cp-dot"></i></div><div class="cp-hue" tabindex="0" aria-label="גוון"><i class="cp-hk"></i></div><div class="cp-row"><span class="cp-prev"></span><span class="cp-hex" dir="ltr"></span></div>';
+cp.innerHTML='<div class="cp-sv" tabindex="0" aria-label="רוויה ובהירות"><i class="cp-dot"></i></div><div class="cp-hue" tabindex="0" aria-label="גוון"><i class="cp-hk"></i></div><div class="cp-row"><span class="cp-prev"></span><span class="cp-hex" dir="ltr"></span><button class="cp-ed" aria-label="דגימת צבע מהמסך"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.6 5.4l4 4"/><path d="M16.6 3.4a2.1 2.1 0 013 3l-2.4 2.4-3-3z"/><path d="M14.2 6.6L5.6 15.2 5 19l3.8-.6 8.6-8.6"/></svg></button></div>';
 document.body.appendChild(cp);
 let cH=42,cS=.55,cV=.95;
 const hsv2hex=(h,s,v)=>{const f=n=>{const k=(n+h/60)%6;return v-v*s*Math.max(0,Math.min(k,4-k,1))};return "#"+[f(5),f(3),f(1)].map(x=>Math.round(x*255).toString(16).padStart(2,"0")).join("")};
@@ -128,6 +128,23 @@ function drag(el,fn){el.addEventListener("pointerdown",e=>{e.preventDefault();tr
 drag(sv,(x,y)=>{cS=x;cV=1-y});drag(hue,x=>{cH=x*360});
 sv.addEventListener("keydown",e=>{const d=e.shiftKey?.1:.02;if(e.key==="ArrowRight")cS=Math.min(1,cS+d);else if(e.key==="ArrowLeft")cS=Math.max(0,cS-d);else if(e.key==="ArrowUp")cV=Math.min(1,cV+d);else if(e.key==="ArrowDown")cV=Math.max(0,cV-d);else return;e.preventDefault();paint(true)});
 hue.addEventListener("keydown",e=>{const d=e.shiftKey?20:4;if(e.key==="ArrowRight")cH=(cH+d)%360;else if(e.key==="ArrowLeft")cH=(cH-d+360)%360;else return;e.preventDefault();paint(true)});
+/* eyedropper: native where available, otherwise sample what the page shows (background art + drawing) */
+const ed=cp.querySelector(".cp-ed");
+function hex2hsv(hx){const n=parseInt(hx.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;
+  if(d){h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360}return [h,mx?d/mx:0,mx]}
+function useHex(hx){[cH,cS,cV]=hex2hsv(hx);paint(true)}
+function sampleAt(x,y){const c=document.createElement("canvas");c.width=c.height=1;const g=c.getContext("2d");g.fillStyle="#080913";g.fillRect(0,0,1,1);
+  const bg=cur>=0?L[cur]:null;
+  if(bg&&bg._img&&bg._img.complete){const im=bg._img,s=Math.max(innerWidth/im.naturalWidth,innerHeight/im.naturalHeight)*1.02,w=im.naturalWidth*s,h=im.naturalHeight*s;
+    g.filter="brightness(.62)";g.drawImage(im,(innerWidth-w)/2-x,(innerHeight-h)/2-y,w,h);g.filter="none"}
+  g.globalCompositeOperation="screen";g.drawImage(cv,x*DPR,y*DPR,DPR,DPR,0,0,1,1);
+  const d=g.getImageData(0,0,1,1).data;return "#"+[d[0],d[1],d[2]].map(v=>v.toString(16).padStart(2,"0")).join("")}
+L.forEach(e=>{const im=new Image();im.src=e.dataset.s;e._img=im});
+ed.addEventListener("click",async e=>{e.stopPropagation();
+  if(window.EyeDropper){try{const r=await new EyeDropper().open();if(r&&r.sRGBHex)useHex(r.sRGBHex)}catch(_){}return}
+  ed.classList.add("on");document.body.classList.add("sampling");cp.style.visibility="hidden";
+  const once=ev=>{ev.preventDefault();ev.stopPropagation();document.removeEventListener("pointerdown",once,true);document.body.classList.remove("sampling");ed.classList.remove("on");cp.style.visibility="";useHex(sampleAt(ev.clientX,ev.clientY))};
+  setTimeout(()=>document.addEventListener("pointerdown",once,true),50)});
 function cpPlace(){const r=more.getBoundingClientRect(),w=236,h=cp.offsetHeight||236;if(innerWidth<=760){const t=tk.getBoundingClientRect();cp.style.left=Math.max(8,(innerWidth-w)/2)+"px";cp.style.top=Math.max(8,t.top-h-10)+"px";return}let x=r.right+14,y=r.top+r.height/2-h/2;
   if(x+w>innerWidth-8)x=r.left-w-14;if(x<8){x=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8);y=r.top-h-12}
   y=Math.min(Math.max(8,y),innerHeight-h-8);cp.style.left=x+"px";cp.style.top=y+"px"}
