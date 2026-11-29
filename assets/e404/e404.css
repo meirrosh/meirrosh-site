@@ -192,3 +192,16 @@ body.t4 .e4cap span{color:#9db8ec}body.t4 .e4cap i{border-color:#9db8ec}
  body.t1 .e4n{--w:min(330px,80vw);margin-bottom:calc(var(--w)*.56)}
 }
 
+
+.e4home{background:none;border:0;padding:0 0 2px;font:inherit;font-size:14px;color:var(--gold2);cursor:pointer;border-bottom:1px solid rgba(217,178,95,.4);transition:color .3s,border-color .3s}
+.e4home:hover{color:#f6e2a6;border-color:#f2d68a}
+.e4home:focus-visible{outline:2px solid #f2d68a;outline-offset:4px;border-radius:2px}
+.e4h.open .e4home{display:none}
+.e4way{display:inline-flex;gap:10px;justify-content:center}
+.e4way[hidden]{display:none}
+.e4way a{display:inline-flex;align-items:center;height:32px;padding:0 18px;border-radius:999px;border:1px solid rgba(217,178,95,.55);color:#f2d68a;text-decoration:none;font-size:13.5px;background:rgba(8,9,22,.6);opacity:0;transform:translateY(6px);transition:background .3s,color .3s,border-color .3s,box-shadow .3s,opacity .4s,transform .4s}
+.e4h.open .e4way a{opacity:1;transform:none}
+.e4h.open .e4way a:nth-child(2){transition-delay:0s,0s,0s,0s,.08s,.08s}
+.e4way a:hover{background:linear-gradient(135deg,#f6e2a6,#d9b25f 55%,#b8893b);color:#070816;border-color:#f2d68a;box-shadow:0 0 16px rgba(217,178,95,.4)}
+.e4way a:active{transform:scale(.95)}
+.e4h a{border-bottom:0}

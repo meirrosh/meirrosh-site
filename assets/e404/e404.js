@@ -36,6 +36,9 @@ S.forEach((b,i)=>{
   b.addEventListener("click",()=>{if(moved){moved=false;return}set(i,b.getAttribute("aria-checked")!=="true")});
 });
 
+/* take me home → two ways */
+(function(){const b=document.querySelector(".e4home"),w=document.getElementById("e4way");if(!b)return;
+  b.addEventListener("click",()=>{w.hidden=false;b.setAttribute("aria-expanded","true");requestAnimationFrame(()=>b.parentNode.classList.add("open"));setTimeout(()=>w.querySelector("a").focus({preventScroll:true}),60)})})();
 /* ================= spotlight on the gold digits ================= */
 (function(){const svg=document.getElementById("e4svg"),g=document.getElementById("e4spot");if(!svg||!g)return;
   const [bx,by,bw,bh]=svg.dataset.box.split(" ").map(Number);let tx=bx+bw/2,ty=by+bh/2,x=tx,y=ty,last=-1e9,t0=performance.now();
