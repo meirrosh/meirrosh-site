@@ -10,7 +10,8 @@ body{overflow-x:hidden}
 /* ---- 404 digits: hollow gold line + light ---- */
 .e4n{flex:0 1 640px;min-width:0}
 .e4n svg{display:block;width:100%;height:auto;overflow:visible;direction:ltr}
-.e4n use{fill:none;stroke-linejoin:round;stroke-linecap:round}
+
+.e4n .L{fill:none;stroke-linejoin:round;stroke-linecap:round}
 .e4n .z{fill:var(--zf,none)}
 .e4n .g{stroke:#e3c272;stroke-width:22;opacity:.12;filter:blur(18px);animation:e4breath 9s ease-in-out infinite}
 .e4n .b{stroke:#cfa553;stroke-width:6;--zf:url(#e4gold);fill:#0a0b18}
@@ -139,6 +140,55 @@ body.sampling,body.sampling *{cursor:crosshair!important}
 .e4p{position:relative}
 .e4p::before{content:"";position:absolute;inset:-50px -70px;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(6,7,16,.78),rgba(6,7,16,.5) 55%,rgba(6,7,16,0));pointer-events:none}
 
-.e4cap{margin:14px 0 0;text-align:center;font-size:clamp(14px,1.25vw,16px);font-weight:300;color:#cfc8d8;letter-spacing:.02em}
-.e4cap span{display:block;margin-top:6px;font-size:10.5px;letter-spacing:.32em;color:var(--gold);direction:ltr;font-weight:400;padding-left:.32em}
-@media(max-width:760px){.e4cap{margin-top:10px}.e4cap span{font-size:9.5px;letter-spacing:.2em;padding-left:.2em;white-space:nowrap}}
+
+
+.e4cap{display:flex;align-items:center;justify-content:center;gap:14px;margin:16px 0 0;white-space:nowrap}
+.e4cap b{font-size:clamp(14px,1.2vw,16px);font-weight:300;color:#d8d2e2;letter-spacing:.01em}
+.e4cap i{width:5px;height:5px;transform:rotate(45deg);border:1px solid #d9b25f;flex:none}
+.e4cap span{direction:ltr;font-size:11px;font-weight:400;letter-spacing:.32em;color:#d9b25f;padding-left:.32em;line-height:1}
+@media(max-width:760px){.e4cap{gap:10px;margin-top:10px}.e4cap span{font-size:10px;letter-spacing:.26em}}
+
+/* ================= themes: each switch re-lays the page and restyles the 404 ================= */
+.e4in{transition:opacity .32s ease,transform .5s cubic-bezier(.2,.75,.2,1)}
+.e4in.swap{opacity:0;transform:scale(.97)}
+.e4n .gr,.e4n .gb,.e4n .bp{opacity:0;transition:opacity .5s}
+.e4n .bp line{stroke:#9db8ec;stroke-width:2;stroke-dasharray:10 12;opacity:.45}
+.e4n .b,.e4n .g{transition:stroke .6s,fill .6s,opacity .6s}
+
+/* 1 · tech glitch: centred stack, chromatic split, all digits hollow */
+body.t1 .e4in{flex-direction:column;gap:22px}
+body.t1 .e4n{flex-basis:auto;width:min(600px,92vw)}
+body.t1 .e4p{text-align:center;width:auto}
+body.t1 .e4s{justify-content:center;align-items:center}
+body.t1 .e4n .b{--zf:#0a0b18;stroke:#e9d6a4}
+body.t1 .e4n .gr,body.t1 .e4n .gb{opacity:.75;fill:none;stroke-width:7}
+body.t1 .e4n .gr{stroke:#f0a6a6;animation:glR 3.2s steps(1) infinite}
+body.t1 .e4n .gb{stroke:#9db8ec;animation:glB 3.2s steps(1) infinite}
+@keyframes glR{0%{transform:translate(-22px,0)}12%{transform:translate(-44px,10px)}14%{transform:translate(-22px,0)}58%{transform:translate(-12px,-8px)}61%{transform:translate(-22px,0)}}
+@keyframes glB{0%{transform:translate(22px,0)}12%{transform:translate(40px,-10px)}14%{transform:translate(22px,0)}58%{transform:translate(10px,8px)}61%{transform:translate(22px,0)}}
+
+/* 2 · everyday mishaps: mirrored layout, digits tumble */
+body.t2 .e4in{flex-direction:row-reverse}
+
+/* 3 · little falls: text on top, solid gold digits that have dropped */
+body.t3 .e4in{flex-direction:column-reverse;gap:30px}
+body.t3 .e4n{flex-basis:auto;width:min(620px,92vw)}
+body.t3 .e4p{text-align:center;width:auto}
+body.t3 .e4s{justify-content:center}
+body.t3 .e4n .b{fill:url(#e4gold);stroke:#f2d68a;stroke-width:3}
+
+/* 4 · blueprints: construction lines, dashed technical outline, title-block panel */
+body.t4 .e4n .b{fill:rgba(12,22,52,.55);--zf:rgba(12,22,52,.55);stroke:#dbe6ff;stroke-width:4;stroke-dasharray:22 9}
+body.t4 .e4n .g{stroke:#9db8ec}
+body.t4 .e4n .bp{opacity:1}
+body.t4 .e4n .hb{stroke:#ffffff;--zf:rgba(219,230,255,.25)}
+body.t4 .e4n .hg{stroke:#9db8ec;--zf:rgba(157,184,236,.15)}
+body.t4 .e4p{padding:22px 24px;border:1px dashed rgba(157,184,236,.55);border-radius:6px;background:rgba(10,18,44,.35)}
+body.t4 .e4p::before{display:none}
+body.t4 .e4p h2 em{background:none;color:#dbe6ff;-webkit-text-fill-color:#dbe6ff}
+body.t4 .e4cap span{color:#9db8ec}body.t4 .e4cap i{border-color:#9db8ec}
+@media(max-width:760px){
+ body.t2 .e4in{flex-direction:column}
+ body.t1 .e4p,body.t3 .e4p{width:min(320px,86vw)}
+}
+@media(prefers-reduced-motion:reduce){body.t1 .e4n .gr,body.t1 .e4n .gb{animation:none}}

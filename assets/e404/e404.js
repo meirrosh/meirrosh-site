@@ -5,9 +5,21 @@ const L=[...document.querySelectorAll("#e4bg i")],S=[...document.querySelectorAl
 const load=i=>{const e=L[i];if(!e.style.backgroundImage)e.style.backgroundImage="url("+e.dataset.s+")"};
 addEventListener("load",()=>setTimeout(()=>L.forEach((_,i)=>load(i)),900));
 const at=(e,b)=>{const r=b.getBoundingClientRect();e.style.setProperty("--cx",(r.left+r.width/2)+"px");e.style.setProperty("--cy",(r.top+r.height/2)+"px")};
+/* ---- themes: layout + 404 style per switch ---- */
+const IN=document.querySelector(".e4in"),DP=[0,1,2].map(i=>[...document.querySelectorAll(`#e4svg use[data-d="${i}"]`)]);
+const C=[0,1,2].map(i=>{try{const b=DP[i][0].getBBox();return [b.x+b.width/2,b.y+b.height/2]}catch(_){return [0,0]}});
+const POSE={0:[[0,0,0],[0,0,0],[0,0,0]],1:[[0,0,0],[0,0,0],[0,0,0]],2:[[-9,0,-10],[7,0,6],[-5,0,-4]],3:[[0,-70,-6],[12,55,0],[-4,-15,3]],4:[[0,0,0],[0,0,0],[0,0,0]]};
+let pose=POSE[0].map(r=>r.slice()),tw=0;
+function poseTo(t){const from=pose.map(r=>r.slice()),to=POSE[t],t0=performance.now();cancelAnimationFrame(tw);
+  const step=now=>{let k=Math.min(1,(now-t0)/750);k=1-Math.pow(1-k,3);
+    DP.forEach((us,i)=>{const r=from[i].map((v,j)=>v+(to[i][j]-v)*k);pose[i]=r;const tf=`translate(0 ${r[1]}) rotate(${r[0]} ${C[i][0]} ${C[i][1]+r[2]})`;us.forEach(u=>u.setAttribute("transform",tf))});
+    if(k<1)tw=requestAnimationFrame(step)};tw=requestAnimationFrame(step)}
+let th=0;
+function theme(t){if(t===th)return;th=t;IN.classList.add("swap");
+  setTimeout(()=>{document.body.classList.remove("t1","t2","t3","t4");if(t)document.body.classList.add("t"+t);IN.classList.remove("swap");poseTo(t)},320)}
 function set(i,on){
   S.forEach((b,j)=>b.setAttribute("aria-checked",on&&j===i));
-  const prev=cur;cur=on?i:-1;
+  const prev=cur;cur=on?i:-1;theme(on?i+1:0);
   if(on){const e=L[i];load(i);at(e,S[i]);e.style.zIndex=3;requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add("on")))}
   if(prev>=0&&prev!==cur){const e=L[prev];if(on){e.style.zIndex=1;setTimeout(()=>{if(cur!==prev){e.style.transition="none";e.classList.remove("on");e.offsetWidth;e.style.transition=""}},1350)}else{at(e,S[prev]);e.classList.remove("on")}}
 }
@@ -133,9 +145,9 @@ const ed=cp.querySelector(".cp-ed");
 function hex2hsv(hx){const n=parseInt(hx.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;
   if(d){h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360}return [h,mx?d/mx:0,mx]}
 function useHex(hx){[cH,cS,cV]=hex2hsv(hx);paint(true)}
-let svgImg=null;function prepSvg(){const sv=document.getElementById("e4svg");if(!sv)return;const c=sv.cloneNode(true);c.querySelectorAll(".hl,.g").forEach(n=>n.remove());
+let svgImg=null;function prepSvg(){const sv=document.getElementById("e4svg");if(!sv)return;const c=sv.cloneNode(true);c.querySelectorAll(".hl,.g,.gr,.gb,.bp").forEach(n=>n.remove());
   c.setAttribute("xmlns","http://www.w3.org/2000/svg");const st=document.createElementNS("http://www.w3.org/2000/svg","style");
-  st.textContent="use{fill:none;stroke-linejoin:round}.b{stroke:#cfa553;stroke-width:6;--zf:url(#e4gold)}";c.insertBefore(st,c.firstChild);
+  st.textContent=".L{fill:none;stroke-linejoin:round}.b{stroke:#cfa553;stroke-width:6;--zf:url(#e4gold);fill:#0a0b18}";c.insertBefore(st,c.firstChild);
   const r=sv.getBoundingClientRect();c.setAttribute("width",r.width);c.setAttribute("height",r.height);
   const im=new Image();im.onload=()=>{svgImg=im};im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(c))}
 function sampleAt(x,y){
