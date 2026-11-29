@@ -300,6 +300,13 @@ html.a-still .mm-lb b{animation:none;opacity:1}html.a-still .mm-lb small{display
 
 .mm::before{display:none!important}
 
+/* no blue tap highlight on mobile */
+*,*::before,*::after{-webkit-tap-highlight-color:transparent}
+button,.tab,.card,a,img,.mm-btn,.sr-btn,.a11y-btn{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+
+/* no blue tap highlight on mobile */
+*,*::before,*::after{-webkit-tap-highlight-color:transparent}
+button,.tab,.card,a,img,.mm-btn,.sr-btn,.a11y-btn{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 /* ===== accessibility ===== */
 .skiplink{position:fixed;top:-60px;inset-inline-start:12px;z-index:100;padding:10px 18px;border-radius:10px;background:var(--gold2);color:#12142a;font-weight:600;text-decoration:none;transition:top .25s}
 .skiplink:focus{top:12px}
