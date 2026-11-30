@@ -912,8 +912,8 @@ mtabs.onclick=e=>{const b=e.target.closest(".tab");if(!b)return;show(+b.dataset.
 main.onclick=e=>{const c=e.target.closest(".card");if(c)openLB(c.dataset.id)};
 const RELOAD=(()=>{try{const n=performance.getEntriesByType("navigation")[0];return n?n.type==="reload":performance.navigation&&performance.navigation.type===1}catch(e){return false}})();
 if(RELOAD){if("scrollRestoration" in history)history.scrollRestoration="manual";if(history.replaceState)history.replaceState(null,"",location.pathname+location.search);scrollTo(0,0);addEventListener("load",()=>scrollTo(0,0))}
-const HW=(()=>{const m=location.hash.match(/^#([a-z]+)\/w=(.+)$/);if(!m||RELOAD)return null;try{return [m[1],decodeURIComponent(m[2])]}catch(e){return null}})();
-if(HW&&history.replaceState)history.replaceState(null,"","#"+HW[0]);
+const HW=(()=>{if(RELOAD)return null;try{const q=new URLSearchParams(location.search).get("w");if(q){const k=q.indexOf("/");if(k>0)return [q.slice(0,k),q.slice(k+1)]}const m=location.hash.match(/^#([a-z]+)\/w=(.+)$/);return m?[m[1],decodeURIComponent(m[2])]:null}catch(e){return null}})();
+if(HW&&history.replaceState)history.replaceState(null,"","/#"+HW[0]);
 const h=RELOAD?"":(HW?HW[0]:location.hash.slice(1)),hi=SLUG.indexOf(h);
 show(hi>=0?hi:ORD[0],false);
 /* land a section just under the sticky bar (above its top line) */
