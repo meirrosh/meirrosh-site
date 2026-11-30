@@ -912,7 +912,9 @@ mtabs.onclick=e=>{const b=e.target.closest(".tab");if(!b)return;show(+b.dataset.
 main.onclick=e=>{const c=e.target.closest(".card");if(c)openLB(c.dataset.id)};
 const RELOAD=(()=>{try{const n=performance.getEntriesByType("navigation")[0];return n?n.type==="reload":performance.navigation&&performance.navigation.type===1}catch(e){return false}})();
 if(RELOAD){if("scrollRestoration" in history)history.scrollRestoration="manual";if(history.replaceState)history.replaceState(null,"",location.pathname+location.search);scrollTo(0,0);addEventListener("load",()=>scrollTo(0,0))}
-const h=RELOAD?"":location.hash.slice(1),hi=SLUG.indexOf(h);
+const HW=(()=>{const m=location.hash.match(/^#([a-z]+)\/w=(.+)$/);if(!m||RELOAD)return null;try{return [m[1],decodeURIComponent(m[2])]}catch(e){return null}})();
+if(HW&&history.replaceState)history.replaceState(null,"","#"+HW[0]);
+const h=RELOAD?"":(HW?HW[0]:location.hash.slice(1)),hi=SLUG.indexOf(h);
 show(hi>=0?hi:ORD[0],false);
 /* land a section just under the sticky bar (above its top line) */
 function secY(id){const el=document.getElementById(id);if(!el)return null;const nv=$("nav#works");
@@ -934,6 +936,8 @@ window.mrSec=(id)=>{clearTimeout(secT);const y=secY(id);if(y==null)return;scroll
   requestAnimationFrame(()=>requestAnimationFrame(land));
   addEventListener("load",()=>{land();setTimeout(land,400);setTimeout(land,1200)});
  }}
+/* deep link from a work page: /#rabbis/w=<title> → open that work */
+if(HW&&hi>=0){const w=META[hi].folders.find(f=>f.t===HW[1]);if(w){let opened=false;const op=()=>{if(opened)return;opened=true;openLB(w.id)};addEventListener("load",()=>setTimeout(op,900));setTimeout(op,2500)}}
 addEventListener("hashchange",()=>{const j=SLUG.indexOf(location.hash.slice(1));if(j>=0)show(j,true)});
 // prefetch next categories' first chunk quietly
 setTimeout(()=>ORD.forEach(i=>i!==cur&&getJ(`d/t${i}_0.json`).then(a=>a.forEach(r=>{if(!thumbs[r.id])thumbs[r.id]=url(r.d,"image/avif")})).catch(()=>{})),5000);
