@@ -304,7 +304,7 @@ async function copyLink() {
 }
 $('share').addEventListener('click', async () => {
   if (navigator.share) {
-    try { await navigator.share({ title:'הנרות הללו — חנוכייה בתלת־ממד', text:'סובבו את החנוכייה וגלו אותה מכל זווית', url:shareUrl() }); return; }
+    try { await navigator.share({ title:'הנרות הללו', text:'אומנות יהודית · מבט חדש', url:shareUrl() }); return; }
     catch (error) { if (error.name==='AbortError') return; }
   }
   if (!await copyLink()) {
