@@ -287,7 +287,7 @@ html.mm-open .mm-side{opacity:1;transform:none}
 .mm-side .mm-small{font-size:13px;color:#8d8a9c}
 @media(max-width:900px){.mm{width:min(88vw,560px)}.mm-sub>ul{grid-template-columns:1fr}}
 @media(max-width:600px){.mm{width:100vw}.mm::after{display:none}.mm-in{padding-top:86px}.mm-top img{height:44px}.mm-a{padding:13px 0;gap:12px}.mm-a small{font-size:10px;letter-spacing:.2em}.mm-a b{font-size:25px}.mm-sub>ul{padding-inline-start:30px}}
-@media(prefers-reduced-motion:reduce){.mm,.mm-list>li,.mm-side{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.mm,.mm-list>li,.mm-side,.mm-cs{transition:none!important}}
 html.a-still .mm-btn::before{animation:none!important}
 /* placement of the menu button inside the bars */
 nav#works .mm-btn{position:absolute;top:50%;inset-inline-start:max(1.6vw,12px);translate:0 -50%}
@@ -347,6 +347,17 @@ html.a-still .mm-lb b{animation:none;opacity:1}html.a-still .mm-lb small{display
 /* no blue tap highlight on mobile */
 *,*::before,*::after{-webkit-tap-highlight-color:transparent}
 button,.tab,.card,a,img,.mm-btn,.sr-btn,.a11y-btn{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+
+.mm-cs{display:flex;align-items:center;gap:12px;margin:18px 0 0;padding:12px 4px;color:#cfc8d8;text-decoration:none;font-size:16px;opacity:0;transform:translateY(16px);transition:opacity .6s .8s,transform .7s .8s cubic-bezier(.2,.7,.2,1),color .3s}
+html.mm-open .mm-cs{opacity:1;transform:none}
+.mm-cs b{font-weight:500}
+.mm-cs small{font-size:10px;letter-spacing:.24em;color:#8d8a9c;text-transform:uppercase;direction:ltr;transition:color .3s}
+.mm-dots{display:flex;direction:ltr}
+.mm-dots i{width:13px;height:13px;border-radius:50%;border:1px solid rgba(255,255,255,.35);margin-left:-4px;transition:transform .35s}
+.mm-dots i:nth-child(1){background:#d9b25f;margin-left:0}.mm-dots i:nth-child(2){background:#2f4a8a}.mm-dots i:nth-child(3){background:#b4553e}
+.mm-cs:hover,.mm-cs:focus-visible{color:#f2d68a;outline:none}.mm-cs:hover small{color:#d9b25f}
+.mm-cs:hover .mm-dots i:nth-child(1){transform:translateX(-3px)}.mm-cs:hover .mm-dots i:nth-child(3){transform:translateX(3px)}
+@media(max-width:600px){.mm-cs{font-size:15px;margin-top:12px}.mm-cs small{display:none}}
 
 /* no blue tap highlight on mobile */
 *,*::before,*::after{-webkit-tap-highlight-color:transparent}

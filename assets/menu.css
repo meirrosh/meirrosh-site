@@ -40,8 +40,8 @@ html.mm-open .mm-list>li:nth-child(1){transition-delay:.35s}html.mm-open .mm-lis
 .mm-a b{font-size:clamp(24px,2.4vw,34px);font-weight:600;line-height:1.1;transition:color .35s,letter-spacing .5s}
 .mm-a small{font-size:12.5px;letter-spacing:.28em;color:#9b98a8;direction:ltr;text-transform:uppercase}
 .mm-a:hover b,.mm-a:focus-visible b{color:#f2d68a;letter-spacing:.01em}
-.mm-tg{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(217,178,95,.45);background:transparent;color:#f2d68a;cursor:pointer;display:grid;place-items:center;transition:transform .5s,background .3s}
-.mm-tg:hover{background:rgba(217,178,95,.12)}
+.mm-tg{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(217,178,95,.45);background:transparent;color:#f2d68a;cursor:pointer;display:grid;place-items:center;transition:transform .5s,background .35s,color .35s,border-color .35s,box-shadow .35s}
+@media(hover:hover){.mm-tg:hover{background:linear-gradient(135deg,#f2d68a,#d9b25f 55%,#b8893b);border-color:#f2d68a;color:#070816;box-shadow:0 0 18px rgba(217,178,95,.35)}}
 .mm-tg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .mm-tg[aria-expanded="true"]{transform:rotate(180deg)}
 .mm-sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.7,.2,1)}
@@ -62,8 +62,8 @@ html.mm-open .mm-side{opacity:1;transform:none}
 .mm-soc svg{width:20px;height:20px;fill:none;stroke:#f2d68a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .mm-side .mm-small{font-size:13px;color:#8d8a9c}
 @media(max-width:900px){.mm{width:min(88vw,560px)}.mm-sub>ul{grid-template-columns:1fr}}
-@media(max-width:600px){.mm{width:100vw}.mm::after{display:none}.mm-in{padding-top:86px}.mm-top img{height:44px}.mm-a{padding:13px 0;gap:12px}.mm-a small{display:none}.mm-a b{font-size:25px}.mm-sub>ul{padding-inline-start:30px}}
-@media(prefers-reduced-motion:reduce){.mm,.mm-list>li,.mm-side{transition:none!important}}
+@media(max-width:600px){.mm{width:100vw}.mm::after{display:none}.mm-in{padding-top:86px}.mm-top img{height:44px}.mm-a{padding:13px 0;gap:12px}.mm-a small{font-size:10px;letter-spacing:.2em}.mm-a b{font-size:25px}.mm-sub>ul{padding-inline-start:30px}}
+@media(prefers-reduced-motion:reduce){.mm,.mm-list>li,.mm-side,.mm-cs{transition:none!important}}
 html.a-still .mm-btn::before{animation:none!important}
 /* placement of the menu button inside the bars */
 nav#works .mm-btn{position:absolute;top:50%;inset-inline-start:max(1.6vw,12px);translate:0 -50%}
@@ -124,7 +124,13 @@ html.a-still .mm-lb b{animation:none;opacity:1}html.a-still .mm-lb small{display
 *,*::before,*::after{-webkit-tap-highlight-color:transparent}
 button,.tab,.card,a,img,.mm-btn,.sr-btn,.a11y-btn{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 
-/* placement on the 3D page */
-.site-nav>.mm-btn{direction:rtl;grid-column:3;grid-row:1;justify-self:end;position:relative;top:auto;translate:none}
-@media (max-width:760px),(max-width:1000px) and (max-height:550px) and (orientation:landscape){.site-nav{position:relative}.site-nav>.mm-btn{position:absolute;top:8px;right:0}}
-.immersive .mm-btn{display:none}
+.mm-cs{display:flex;align-items:center;gap:12px;margin:18px 0 0;padding:12px 4px;color:#cfc8d8;text-decoration:none;font-size:16px;opacity:0;transform:translateY(16px);transition:opacity .6s .8s,transform .7s .8s cubic-bezier(.2,.7,.2,1),color .3s}
+html.mm-open .mm-cs{opacity:1;transform:none}
+.mm-cs b{font-weight:500}
+.mm-cs small{font-size:10px;letter-spacing:.24em;color:#8d8a9c;text-transform:uppercase;direction:ltr;transition:color .3s}
+.mm-dots{display:flex;direction:ltr}
+.mm-dots i{width:13px;height:13px;border-radius:50%;border:1px solid rgba(255,255,255,.35);margin-left:-4px;transition:transform .35s}
+.mm-dots i:nth-child(1){background:#d9b25f;margin-left:0}.mm-dots i:nth-child(2){background:#2f4a8a}.mm-dots i:nth-child(3){background:#b4553e}
+.mm-cs:hover,.mm-cs:focus-visible{color:#f2d68a;outline:none}.mm-cs:hover small{color:#d9b25f}
+.mm-cs:hover .mm-dots i:nth-child(1){transform:translateX(-3px)}.mm-cs:hover .mm-dots i:nth-child(3){transform:translateX(3px)}
+@media(max-width:600px){.mm-cs{font-size:15px;margin-top:12px}.mm-cs small{display:none}}
