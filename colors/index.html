@@ -180,7 +180,7 @@ SW.sort((a,b)=>{const A=hsl(a),B=hsl(b),ga=A[1]<.15,gb=B[1]<.15;if(ga!==gb)retur
 let sel=[],tol=5;
 const swEl=$("#csSw"),selEl=$("#csSel"),resEl=$("#csRes"),msg=$("#csMsg");
 const btn=c=>`<button style="background:${c}" data-c="${c}" title="${c}" aria-label="צבע ${c}" aria-pressed="false"></button>`;
-function famOf(c){const[h,s,l]=hsl(c);if(s<.16||l<.09||l>.93)return"n";if(h>=330||h<12)return"r";if(h<70&&l>.68&&s<.62)return"c";if(h>=36&&h<70&&s>.45&&l>.42)return"y";if(h<45)return l<.45||s<.42?"b":"o";if(h<70)return l<.45?"b":"y";if(h<170)return"g";if(h<244)return"bl";return"p"}
+function famOf(c){const[h,s,l]=hsl(c);if(s<.14||l<.09||l>.93)return"n";if(h>=330||h<12)return"r";if(h<70&&l>.68&&s<.62)return"c";if(h>=36&&h<70&&s>.45&&l>.42)return"y";if(h<45)return l<.45||s<.42?"b":"o";if(h<70)return l<.45?"b":"y";if(h<170)return"g";if(h<244)return"bl";return"p"}
 const FN={r:["אדומים וורודים","REDS & PINKS"],o:["כתומים","ORANGES"],b:["חומים","BROWNS"],c:["בז׳ וקרם","BEIGE & CREAM"],y:["צהובים וזהב","YELLOWS & GOLD"],g:["ירוקים","GREENS"],bl:["כחולים וטורקיז","BLUES & TEALS"],p:["סגולים","PURPLES"],n:["ניטרליים – לבן, אפור, שחור","NEUTRALS"]};
 const TN={w:["צבעים חמים","WARM"],c:["צבעים קרים","COOL"],n:["ניטרליים","NEUTRAL"]};
 const tempOf=c=>{const f=famOf(c);return f==="n"?"n":["r","o","b","y","c"].includes(f)?"w":"c"};
