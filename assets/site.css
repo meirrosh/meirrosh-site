@@ -358,6 +358,8 @@ html.mm-open .mm-cs{opacity:1;transform:none}
 .mm-cs:hover,.mm-cs:focus-visible{color:#f2d68a;outline:none}.mm-cs:hover small{color:#d9b25f}
 .mm-cs:hover .mm-dots i:nth-child(1){transform:translateX(-3px)}.mm-cs:hover .mm-dots i:nth-child(3){transform:translateX(3px)}
 @media(max-width:600px){.mm-cs{font-size:15px;margin-top:12px}.mm-cs small{display:none}}
+.mm-in{-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 66px,#000 98px);mask-image:linear-gradient(180deg,transparent 0,transparent 66px,#000 98px)}
+@media(max-width:600px){.mm-in{-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 60px,#000 88px);mask-image:linear-gradient(180deg,transparent 0,transparent 60px,#000 88px)}}
 
 /* no blue tap highlight on mobile */
 *,*::before,*::after{-webkit-tap-highlight-color:transparent}
