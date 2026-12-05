@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: blob: https://tiles.openfreemap.org; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://tiles.openfreemap.org https://cdn.jsdelivr.net; worker-src 'self' blob:; child-src blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>חיפוש יצירות לפי צבעים · מאיר ראש</title>
+<meta name="description" content="חיפוש יצירות של מאיר ראש לפי הצבעים הראשיים שלהן.">
+<link rel="canonical" href="https://meirrosh.com/colors/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#080913">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Meir Rosh"><meta property="og:locale" content="he_IL">
+<meta property="og:title" content="חיפוש יצירות לפי צבעים · מאיר ראש"><meta property="og:description" content="חיפוש יצירות של מאיר ראש לפי הצבעים הראשיים שלהן."><meta property="og:url" content="https://meirrosh.com/colors/">
+<meta property="og:image" content="https://meirrosh.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css?v=26d182de">
+<meta name="robots" content="noindex">
+<style>
+.cs{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px) 60px}
+.cs-intro{max-width:640px;margin:0 auto 30px;text-align:center;color:#cfc8d8;font-size:15px;line-height:1.7;font-weight:300}
+.cs-box{border:1px solid rgba(217,178,95,.22);border-radius:22px;background:linear-gradient(180deg,rgba(17,20,46,.55),rgba(8,9,22,.55));padding:clamp(18px,3vw,30px);margin:0 0 22px}
+.cs-h{display:flex;align-items:baseline;gap:10px;margin:0 0 16px;font-size:16px;font-weight:500;color:#ece8f2}
+.cs-h small{font-size:10px;letter-spacing:.26em;color:var(--gold);direction:ltr}
+.cs-sw{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.cs-sw button,.cs-sel button.c{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.28);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 4px 10px rgba(0,0,0,.35);cursor:pointer;padding:0;transition:transform .3s,box-shadow .3s}
+.cs-sw button:hover,.cs-sw button:focus-visible{transform:scale(1.15);box-shadow:0 0 0 2px #f2d68a,0 4px 12px rgba(0,0,0,.5);outline:none}
+.cs-sw button.on{box-shadow:0 0 0 3px #f2d68a,0 0 16px rgba(217,178,95,.55);transform:scale(1.08)}
+.cs-two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.cs-wh{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:center}
+.cs-wh canvas{width:200px;height:200px;border-radius:50%;cursor:crosshair;touch-action:none;box-shadow:0 0 0 1px rgba(217,178,95,.35),0 14px 34px -12px #000}
+.cs-wc{display:flex;flex-direction:column;gap:14px;align-items:center;min-width:170px}
+.cs-pv{width:62px;height:62px;border-radius:50%;border:2px solid rgba(255,255,255,.35);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 8px 20px rgba(0,0,0,.45)}
+.cs-hex{font-size:12px;color:#b9b3c6;letter-spacing:.12em;direction:ltr}
+.cs input[type=range]{-webkit-appearance:none;appearance:none;width:170px;height:6px;border-radius:6px;outline:none;cursor:pointer}
+.cs input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#f2d68a;border:2px solid #070816;box-shadow:0 0 0 1px #f2d68a}
+.cs input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#f2d68a;border:2px solid #070816}
+#csL{background:linear-gradient(90deg,#000,var(--mid,#888),#fff)}
+#csT{background:linear-gradient(90deg,rgba(217,178,95,.25),#d9b25f)}
+.cs-btn{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:2px 22px 0;border-radius:999px;border:1px solid #f2d68a;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .35s,color .35s,box-shadow .35s,transform .2s;color:#f2d68a;background:rgba(8,9,22,.6)}
+.cs-btn:hover{background:linear-gradient(135deg,#f6e2a6,#d9b25f 55%,#b8893b);color:#070816;box-shadow:0 0 18px rgba(217,178,95,.4)}
+.cs-btn:active{transform:scale(.96)}
+.cs-btn[disabled]{opacity:.35;pointer-events:none}
+.cs-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;padding:14px 18px;margin:0 0 22px;border-radius:18px;background:rgba(8,9,22,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(217,178,95,.3)}
+.cs-sel{display:flex;gap:10px;align-items:center;min-height:38px}
+.cs-sel .cs-ph{display:block;flex:none;position:static;width:34px;height:34px;border-radius:50%;border:1px dashed rgba(217,178,95,.45)}
+.cs-sel button.c{position:relative}
+.cs-sel button.c::after{content:"×";position:absolute;inset:0;display:grid;place-items:center;font-size:18px;color:#fff;text-shadow:0 0 4px #000;opacity:0;transition:opacity .25s}
+.cs-sel button.c:hover::after{opacity:1}
+.cs-tol{white-space:nowrap;display:flex;align-items:center;gap:10px;font-size:13px;color:#cfc8d8}
+.cs-tol b{color:#f2d68a;font-weight:600;min-width:34px;display:inline-block;text-align:center;direction:ltr}
+.cs-clr{background:none;border:0;color:#9d97ad;font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.cs-clr:hover{color:#f2d68a}
+.cs-msg{text-align:center;color:#b9b3c6;font-size:14px;margin:6px 0 18px;min-height:20px}
+.cs-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.cs-res a{display:block;border-radius:16px;overflow:hidden;border:1px solid rgba(217,178,95,.18);background:#0c0f24;text-decoration:none;color:#d8d2e2;transition:border-color .3s,transform .3s}
+.cs-res a:hover{border-color:rgba(217,178,95,.6);transform:translateY(-3px)}
+.cs-res img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.cs-res .m{padding:9px 10px 11px;text-align:center}
+.cs-res .t{display:block;font-size:13px;line-height:1.35;min-height:2.7em}
+.cs-res .d{display:flex;gap:6px;justify-content:center;margin-top:7px;direction:ltr}
+.cs-res .d i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,.3)}
+.cs-res .d i.hit{box-shadow:0 0 0 2px #f2d68a}
+.cs-res .k{display:inline-block;margin-top:6px;font-size:11px;color:#f2d68a;letter-spacing:.05em}
+@media(max-width:760px){.cs-bar{gap:10px 14px;padding:10px 12px}.cs-bar>.cs-h{display:none}.cs-tol input[type=range]{width:110px}.cs-two{grid-template-columns:1fr}.cs-res{grid-template-columns:repeat(2,1fr);gap:10px}.cs-sw button,.cs-sel button.c,.cs-sel .cs-ph{display:block;flex:none;position:static;width:30px;height:30px}.cs-wh canvas{width:180px;height:180px}}
+</style>
+</head>
+<body>
+<a class="skiplink" href="#main">דלג לתוכן הראשי</a>
+<div class="mm-bd" id="mmBd" aria-hidden="true"></div>
+<div class="mm" id="mm" role="dialog" aria-modal="true" aria-label="תפריט האתר" hidden>
+ <div class="mm-top"><a href="/" aria-label="מאיר ראש · דף הבית"><img src="/assets/mini-logo.png" alt="מאיר ראש"></a><button class="mm-x" id="mmX" aria-label="סגירת התפריט"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <div class="mm-in">
+  <nav aria-label="ניווט ראשי"><ul class="mm-list">
+   <li><div class="mm-row"><a class="mm-a" href="/" data-go="top"><b>דף הבית</b><small>Home</small></a></div></li>
+   <li><div class="mm-row"><a class="mm-a" href="/#works" data-go="works"><b>קטגוריות</b><small>Portfolio</small></a><button class="mm-tg" id="mmTg" aria-expanded="false" aria-controls="mmSub" aria-label="פתיחת רשימת הקטגוריות"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
+    <div class="mm-sub" id="mmSub"><ul><li><a href="/#judaica" data-cat="3">פרוכות ויודאיקה<small>Parochot &amp; Judaica</small></a></li><li><a href="/#jerusalem" data-cat="9">אמנות ירושלים<small>Jerusalem Art</small></a></li><li><a href="/#typography" data-cat="10">טיפוגרפיה<small>Typography</small></a></li><li><a href="/#screens" data-cat="1">עיצוב למסכים<small>Screen Design</small></a></li><li><a href="/#watercolor" data-cat="7">אמנות בצבעי מים<small>Watercolor Art</small></a></li><li><a href="/#booklets" data-cat="12">כריכות וחוברות<small>Covers &amp; Booklets</small></a></li><li><a href="/#events" data-cat="5">מיתוג אירועים<small>Event Branding</small></a></li><li><a href="/#rabbis" data-cat="14">רבנים<small>Rabbinic Portraits</small></a></li><li><a href="/#albums" data-cat="4">עיצוב אלבומים<small>Album Design</small></a></li><li><a href="/#oil" data-cat="8">אמנות בצבעי שמן<small>Oil Painting Art</small></a></li><li><a href="/#bookplates" data-cat="11">גלופות ושערים<small>Book Plates &amp; Title Pages</small></a></li><li><a href="/#covers" data-cat="6">עטיפות<small>Song Covers</small></a></li><li><a href="/#branding" data-cat="0">מיתוג<small>Branding</small></a></li><li><a href="/#advertising" data-cat="2">פרסום<small>Advertising</small></a></li><li><a href="/#supplements" data-cat="13">מוספי אמנות<small>Art Supplements</small></a></li><li><a href="/#fonts" data-cat="16">פונטים<small>Fonts</small></a></li><li><a href="/#products" data-cat="15">מוצרים<small>Product Design</small></a></li><li><a href="/#misc" data-cat="17">שונות<small>Miscellaneous</small></a></li></ul></div></li>
+   <li><div class="mm-row"><a class="mm-a" href="/#process" data-go="process"><b>תהליכים</b><small>Process</small></a></div></li>
+   <li><div class="mm-row"><a class="mm-a" href="/about/" data-go="about"><b>אודות</b><small>About</small></a></div></li>
+   <li><div class="mm-row"><a class="mm-a" href="/#visit" data-go="visit"><b>הסטודיו</b><small>The Studio</small></a></div></li>
+   <li><div class="mm-row"><a class="mm-a" href="/contact/" data-go="contact"><b>ליצירת קשר</b><small>Contact</small></a></div></li>
+  </ul></nav>
+  <aside class="mm-side">
+   <h4>MEIR ROSH · STUDIO</h4>
+   <p>טיפוגרפיה עברית · יודאיקה · עיצוב גרפי · אמנות<br>רבי עקיבא 86, קומה 9, בני ברק</p>
+   <p><a href="tel:+972546532798" dir="ltr">054-6532798</a><br><a href="mailto:meirroz069@gmail.com">meirroz069@gmail.com</a></p>
+   <div class="mm-soc"><a href="https://wa.me/972546532798" target="_blank" rel="noopener" aria-label="וואטסאפ"><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5 5 16.1A8.4 8.4 0 1 1 20.5 11.6z"/><path d="M9.2 8.4c.3-.6.7-.6 1-.6l.6.1 1 2.1-.6.9c.5 1 1.3 1.8 2.3 2.3l.9-.6 2.1 1c.1.4 0 .9-.5 1.3-.6.5-1.6.6-2.8.1a8 8 0 0 1-4.1-4.1c-.4-1.2-.3-2 .1-2.5z"/></svg></a><a href="https://www.instagram.com/izchak_rosh/" target="_blank" rel="noopener" aria-label="אינסטגרם"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a><a href="mailto:meirroz069@gmail.com" aria-label="אימייל"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.8 7l8.2 6 8.2-6"/></svg></a></div>
+   <a class="mm-small" href="/accessibility.html">הצהרת נגישות · Accessibility</a>
+  </aside>
+ </div>
+</div>
+<header class="pbar"><button class="mm-btn" id="mmBtn" aria-label="תפריט האתר" aria-expanded="false" aria-controls="mm"><span class="mm-ic" aria-hidden="true"><i></i><i></i><i></i><b></b></span><span class="mm-lb" aria-hidden="true"><b>תפריט</b><small>MENU</small></span></button><a class="home" href="/" aria-label="מאיר ראש · דף הבית"><img src="/assets/mini-logo.png" alt="מאיר ראש"></a><a class="back" href="/">לקטלוג העבודות ←</a></header>
+<main id="main" tabindex="-1">
+<div class="ptitle"><h1>חיפוש לפי צבעים</h1><p>Search works by colour</p></div>
+<section class="cs">
+<p class="cs-intro">בחרו עד שלושה צבעים, ונמצא את היצירות שהצבעים הראשיים שלהן תואמים. אפשר לבחור מתוך הצבעים שביצירות, או מגלגל הצבעים.</p>
+<div class="cs-bar" id="csBar"><span class="cs-h" style="margin:0">הבחירה שלכם</span><div class="cs-sel" id="csSel"></div>
+<label class="cs-tol">טווח התאמה <input type="range" id="csT" min="2" max="20" value="5" aria-label="טווח התאמה באחוזים"><b id="csTv">5%</b></label><button class="cs-clr" id="csClr" hidden>ניקוי</button></div>
+<div class="cs-two">
+<div class="cs-box"><h2 class="cs-h">הצבעים שביצירות <small>FROM THE WORKS</small></h2><div class="cs-sw" id="csSw"></div></div>
+<div class="cs-box"><h2 class="cs-h">גלגל צבעים <small>COLOUR WHEEL</small></h2><div class="cs-wh"><canvas id="csW" width="220" height="220" aria-label="גלגל צבעים"></canvas>
+<div class="cs-wc"><span class="cs-pv" id="csPv"></span><span class="cs-hex" id="csHex"></span><input type="range" id="csL" min="8" max="92" value="45" aria-label="בהירות"><button class="cs-btn" id="csAdd">הוספה לחיפוש</button></div></div></div>
+</div>
+<p class="cs-msg" id="csMsg" aria-live="polite"></p>
+<div class="cs-res" id="csRes"></div>
+</section></main>
+<footer><span>כל הזכויות שמורות - מאיר יצחק ראש 2026 ©</span> <span>All rights reserved - MEIR IZCHAK ROSH</span><span class="fl"><a href="/accessibility.html">הצהרת נגישות · Accessibility</a></span></footer>
+<button class="a11y-btn" id="a11yBtn" aria-label="תפריט נגישות" aria-expanded="false" aria-controls="a11yP"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="4" r="2"/><path d="M4.5 7.5c2.4.6 4.9.9 7.5.9s5.1-.3 7.5-.9l.4 1.6c-2 .5-4 .9-6.1 1v3.4l2.6 7.3-1.6.6L12 14.7l-2.8 6.7-1.6-.6 2.6-7.3V10.1c-2.1-.1-4.1-.5-6.1-1z"/></svg></button>
+<div class="a11y-p" id="a11yP" role="dialog" aria-modal="false" aria-labelledby="a11yT">
+  <h2 id="a11yT">נגישות <button class="x2" id="a11yX" aria-label="סגירת תפריט הנגישות">×</button></h2>
+  <p class="s">ההגדרות נשמרות בדפדפן שלך</p>
+  <div class="a11y-g" id="a11yG">
+    <button data-k="z" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 19L8 5l5 14M5 14h6M15 19l3-8 3 8M16 16.5h4"/></svg>הגדלת טקסט<span class="lv"></span></button>
+    <button data-k="hc" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>ניגודיות גבוהה<span class="lv"></span></button>
+    <button data-k="gray" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>גווני אפור<span class="lv"></span></button>
+    <button data-k="links" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>הדגשת קישורים<span class="lv"></span></button>
+    <button data-k="font" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 19h4M7 19V5M3 5h8M14 19h6M17 19V9M13 9h8"/></svg>גופן קריא<span class="lv"></span></button>
+    <button data-k="space" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>ריווח טקסט<span class="lv"></span></button>
+    <button data-k="still" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>עצירת אנימציות<span class="lv"></span></button>
+    <button data-k="cursor" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3l13 9-6 1 3.5 7-2.5 1-3.5-7-4.5 4z"/></svg>סמן גדול<span class="lv"></span></button>
+  </div>
+  <div class="a11y-f"><button id="a11yR">איפוס הגדרות</button><a href="/accessibility.html">הצהרת נגישות</a></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;let skip,done=true;
+/* ---------- accessibility panel ---------- */
+{
+const root=document.documentElement,btn=$("#a11yBtn"),pan=$("#a11yP"),grid=$("#a11yG");
+const ZL=["","א+","א++","א+++"];
+let S={};try{S=JSON.parse(localStorage.getItem("mr_a11y")||"{}")}catch(e){}
+function apply(){
+  root.classList.remove("a-z1","a-z2","a-z3");if(S.z)root.classList.add("a-z"+S.z);
+  for(const k of ["hc","gray","links","font","space","still","cursor"])root.classList.toggle("a-"+k,!!S[k]);
+  for(const b of grid.children){const k=b.dataset.k,on=k==="z"?!!S.z:!!S[k];b.setAttribute("aria-pressed",on);b.querySelector(".lv").textContent=k==="z"?ZL[S.z||0]:(on?"פעיל":"")}
+  if(S.still){try{if(typeof skip!=="undefined"&&!done)skip.click()}catch(e){}document.querySelectorAll("video").forEach(v=>{try{v.pause()}catch(e){}})}
+  try{localStorage.setItem("mr_a11y",JSON.stringify(S))}catch(e){}
+}
+grid.onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;if(k==="z")S.z=((S.z||0)+1)%4;else S[k]=!S[k];apply()};
+$("#a11yR").onclick=()=>{S={};apply()};
+const open=o=>{pan.classList.toggle("on",o);btn.setAttribute("aria-expanded",o);if(o)grid.children[0].focus();else btn.focus()};
+btn.onclick=()=>open(!pan.classList.contains("on"));
+$("#a11yX").onclick=()=>open(false);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&pan.classList.contains("on"))open(false)});
+document.addEventListener("click",e=>{if(pan.classList.contains("on")&&!pan.contains(e.target)&&!btn.contains(e.target))open(false)});
+apply();
+}
+
+
+
+const D=[{"t": "א-ל ברוך גדול דעה הכין ופעל זהרי חמה - בית הכנסת זהרי חמה בירושלים", "u": "/?w=jerusalem/%D7%90-%D7%9C%20%D7%91%D7%A8%D7%95%D7%9A%20%D7%92%D7%93%D7%95%D7%9C%20%D7%93%D7%A2%D7%94%20%D7%94%D7%9B%D7%99%D7%9F%20%D7%95%D7%A4%D7%A2%D7%9C%20%D7%96%D7%94%D7%A8%D7%99%20%D7%97%D7%9E%D7%94%20-%20%D7%91%D7%99%D7%AA%20%D7%94%D7%9B%D7%A0%D7%A1%D7%AA%20%D7%96%D7%94%D7%A8%D7%99%20%D7%97%D7%9E%D7%94%20%D7%91%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D", "th": "/works/jerusalem/א-ל-ברוך-גדול-דעה-הכין-ופעל-זהרי-חמה-בית-הכנסת-זהרי-חמה-בירושלים/thumb.jpg", "c": ["#efe3d0", "#e9eae8", "#b8ab97"]}, {"t": "אבל בכל עת תמיד דומה הייתי עלי כמי שנולד בירושלים - ש״י עגנון", "u": "/?w=jerusalem/%D7%90%D7%91%D7%9C%20%D7%91%D7%9B%D7%9C%20%D7%A2%D7%AA%20%D7%AA%D7%9E%D7%99%D7%93%20%D7%93%D7%95%D7%9E%D7%94%20%D7%94%D7%99%D7%99%D7%AA%D7%99%20%D7%A2%D7%9C%D7%99%20%D7%9B%D7%9E%D7%99%20%D7%A9%D7%A0%D7%95%D7%9C%D7%93%20%D7%91%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D%20-%20%D7%A9%D7%B4%D7%99%20%D7%A2%D7%92%D7%A0%D7%95%D7%9F", "th": "/works/jerusalem/אבל-בכל-עת-תמיד-דומה-הייתי-עלי-כמי-שנולד-בירושלים-שי-עגנון/thumb.jpg", "c": ["#ecebe8", "#c9c6c0", "#a4a198"]}, {"t": "אדיר הוא יבנה ביתו בקרוב", "u": "/?w=jerusalem/%D7%90%D7%93%D7%99%D7%A8%20%D7%94%D7%95%D7%90%20%D7%99%D7%91%D7%A0%D7%94%20%D7%91%D7%99%D7%AA%D7%95%20%D7%91%D7%A7%D7%A8%D7%95%D7%91", "th": "/works/jerusalem/אדיר-הוא-יבנה-ביתו-בקרוב/thumb.jpg", "c": ["#191819", "#67321d", "#cd7129"]}, {"t": "אל מול פני המנורה", "u": "/?w=jerusalem/%D7%90%D7%9C%20%D7%9E%D7%95%D7%9C%20%D7%A4%D7%A0%D7%99%20%D7%94%D7%9E%D7%A0%D7%95%D7%A8%D7%94", "th": "/works/jerusalem/אל-מול-פני-המנורה/thumb.jpg", "c": ["#dfdfe0", "#022c38", "#aaa29e"]}, {"t": "אם אשכחך ירושלים", "u": "/?w=jerusalem/%D7%90%D7%9D%20%D7%90%D7%A9%D7%9B%D7%97%D7%9A%20%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D", "th": "/works/jerusalem/אם-אשכחך-ירושלים/thumb.jpg", "c": ["#171e3d", "#0b2c29", "#194f2e"]}, {"t": "אם אשכחך ירושלים - יצירה ב", "u": "/?w=jerusalem/%D7%90%D7%9D%20%D7%90%D7%A9%D7%9B%D7%97%D7%9A%20%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D%20-%20%D7%99%D7%A6%D7%99%D7%A8%D7%94%20%D7%91", "th": "/works/jerusalem/אם-אשכחך-ירושלים-יצירה-ב/thumb.jpg", "c": ["#eae1d2", "#a29580", "#725a3e"]}, {"t": "אם אשכחך ירושלים קולאז׳ אמנותי", "u": "/?w=jerusalem/%D7%90%D7%9D%20%D7%90%D7%A9%D7%9B%D7%97%D7%9A%20%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D%20%D7%A7%D7%95%D7%9C%D7%90%D7%96%D7%B3%20%D7%90%D7%9E%D7%A0%D7%95%D7%AA%D7%99", "th": "/works/jerusalem/אם-אשכחך-ירושלים-קולאז-אמנותי/thumb.jpg", "c": ["#efefee", "#cd7d2c", "#90582f"]}, {"t": "אמרו לבת ציון", "u": "/?w=jerusalem/%D7%90%D7%9E%D7%A8%D7%95%20%D7%9C%D7%91%D7%AA%20%D7%A6%D7%99%D7%95%D7%9F", "th": "/works/jerusalem/אמרו-לבת-ציון/thumb.jpg", "c": ["#20232f", "#40463b", "#8b935a"]}];
+const hx=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+const toHex=(r,g,b)=>"#"+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join("");
+const dist=(a,b)=>{const A=hx(a),B=hx(b),rm=(A[0]+B[0])/2,dr=A[0]-B[0],dg=A[1]-B[1],db=A[2]-B[2];return Math.sqrt((2+rm/256)*dr*dr+4*dg*dg+(2+(255-rm)/256)*db*db)/764.8*100};
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function hsl(h){let[r,g,b]=hx(h).map(v=>v/255);const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let H=0,S=0;if(mx!==mn){const d=mx-mn;S=l>.5?d/(2-mx-mn):d/(mx+mn);H=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;H*=60}return[H,S,l]}
+/* all colours from all works, near-duplicates merged */
+const SW=[];D.forEach(w=>w.c.forEach(c=>{if(!SW.some(s=>dist(s,c)<4))SW.push(c)}));
+SW.sort((a,b)=>{const A=hsl(a),B=hsl(b),ga=A[1]<.15,gb=B[1]<.15;if(ga!==gb)return ga?1:-1;if(ga)return B[2]-A[2];return A[0]-B[0]||B[2]-A[2]});
+let sel=[],tol=5;
+const swEl=$("#csSw"),selEl=$("#csSel"),resEl=$("#csRes"),msg=$("#csMsg");
+swEl.innerHTML=SW.map(c=>`<button style="background:${c}" data-c="${c}" title="${c}" aria-label="צבע ${c}" aria-pressed="false"></button>`).join("");
+swEl.onclick=e=>{const b=e.target.closest("button");if(!b)return;toggle(b.dataset.c)};
+function toggle(c){const i=sel.indexOf(c);if(i>=0)sel.splice(i,1);else{if(sel.length>=3)sel.shift();sel.push(c)}run()}
+selEl.onclick=e=>{const b=e.target.closest("button.c");if(b)toggle(b.dataset.c)};
+$("#csClr").onclick=()=>{sel=[];run()};
+const T=$("#csT"),Tv=$("#csTv");T.oninput=()=>{tol=+T.value;Tv.textContent=tol+"%";run()};
+function run(){
+  for(const b of swEl.children){const on=sel.includes(b.dataset.c);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)}
+  selEl.innerHTML=[0,1,2].map(i=>sel[i]?`<button class="c" data-c="${sel[i]}" style="background:${sel[i]}" title="הסרת ${sel[i]}" aria-label="הסרת הצבע ${sel[i]}"></button>`:`<span class="cs-ph"></span>`).join("");
+  $("#csClr").hidden=!sel.length;
+  try{history.replaceState(null,"",sel.length?"?c="+sel.map(c=>c.slice(1)).join(","):location.pathname)}catch(e){}
+  if(!sel.length){msg.textContent="בחרו עד 3 צבעים – מתוך העיגולים או מגלגל הצבעים";resEl.innerHTML="";return}
+  const need=sel.length>=2?2:1;
+  const sc=D.map(w=>{let hit=0,sum=0;const hits=new Set();for(const s of sel){let best=1e9,bi=-1;w.c.forEach((c,i)=>{const d=dist(s,c);if(d<best){best=d;bi=i}});sum+=best;if(best<=tol){hit++;hits.add(bi)}}return{w,hit,avg:sum/sel.length,hits}});
+  let res=sc.filter(r=>r.hit>=need).sort((a,b)=>b.hit-a.hit||a.avg-b.avg),near=false;
+  if(!res.length){res=sc.sort((a,b)=>a.avg-b.avg).slice(0,6);near=true}
+  const full=res.filter(r=>r.hit===sel.length).length;
+  msg.textContent=near?`לא נמצאו יצירות בטווח ${tol}% – אלה הקרובות ביותר`:(sel.length>1?`${res.length} יצירות · ${full} עם כל ${sel.length} הצבעים`:`${res.length} יצירות בצבע הזה`);
+  resEl.innerHTML=res.map(r=>`<a href="${r.w.u}"><img loading="lazy" src="${r.w.th}" alt="${esc(r.w.t)}"><span class="m"><span class="t">${esc(r.w.t)}</span><span class="d">${r.w.c.map((c,i)=>`<i style="background:${c}"${r.hits.has(i)?' class="hit"':""}></i>`).join("")}</span>${near||sel.length<2?"":`<span class="k">${r.hit} מתוך ${sel.length} צבעים</span>`}</span></a>`).join("");
+}
+/* colour wheel */
+const cv=$("#csW"),cx=cv.getContext("2d"),R=cv.width/2,L=$("#csL"),pv=$("#csPv"),hexEl=$("#csHex");let H=200,S=.6,cur="#3a6ea5";
+function hsl2hex(h,s,l){const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return l-a*Math.max(-1,Math.min(k-3,9-k,1))};return toHex(f(0)*255,f(8)*255,f(4)*255)}
+function drawW(){const l=L.value/100,img=cx.createImageData(cv.width,cv.height);for(let y=0;y<cv.height;y++)for(let x=0;x<cv.width;x++){const dx=x-R,dy=y-R,r=Math.hypot(dx,dy);if(r>R)continue;const c=hx(hsl2hex((Math.atan2(dy,dx)*180/Math.PI+360)%360,r/R,l)),o=(y*cv.width+x)*4;img.data[o]=c[0];img.data[o+1]=c[1];img.data[o+2]=c[2];img.data[o+3]=r>R-1.5?Math.round((R-r)/1.5*255):255}cx.putImageData(img,0,0);
+ const px=R+Math.cos(H*Math.PI/180)*S*R,py=R+Math.sin(H*Math.PI/180)*S*R;cx.beginPath();cx.arc(px,py,7,0,7);cx.lineWidth=3;cx.strokeStyle="#fff";cx.stroke();cx.beginPath();cx.arc(px,py,9,0,7);cx.lineWidth=1;cx.strokeStyle="rgba(0,0,0,.6)";cx.stroke()}
+function upd(){cur=hsl2hex(H,S,L.value/100);pv.style.background=cur;hexEl.textContent=cur.toUpperCase();L.style.setProperty("--mid",hsl2hex(H,S,.5));drawW()}
+function pick(e){const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*cv.width-R,y=(e.clientY-b.top)/b.height*cv.height-R;H=(Math.atan2(y,x)*180/Math.PI+360)%360;S=Math.min(1,Math.hypot(x,y)/R);upd()}
+let drag=false;cv.addEventListener("pointerdown",e=>{drag=true;cv.setPointerCapture(e.pointerId);pick(e)});cv.addEventListener("pointermove",e=>{if(drag)pick(e)});cv.addEventListener("pointerup",()=>drag=false);
+L.oninput=upd;$("#csAdd").onclick=()=>{if(!sel.some(s=>dist(s,cur)<1))toggle(cur);$("#csBar").scrollIntoView({behavior:"smooth",block:"start"})};
+{const q=new URLSearchParams(location.search).get("c");if(q)sel=q.split(",").filter(x=>/^[0-9a-f]{6}$/i.test(x)).slice(0,3).map(x=>"#"+x.toLowerCase())}
+upd();run();
+
+/* ---------- site menu ---------- */
+{
+const root=document.documentElement,btns=[...document.querySelectorAll(".mm-btn")],bd=document.getElementById("mmBd"),xb=document.getElementById("mmX"),mm=document.getElementById("mm"),tg=document.getElementById("mmTg"),sub=document.getElementById("mmSub");
+let lastF=null,closeT=0;
+const setB=o=>btns.forEach(b=>{b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"סגירת התפריט":"תפריט האתר")});
+function mmOpen(){clearTimeout(closeT);mm.hidden=false;lastF=document.activeElement;mm.offsetWidth;setTimeout(()=>{root.classList.add("mm-open");setB(true);setTimeout(()=>{const f=mm.querySelector(".mm-a");if(f)f.focus({preventScroll:true})},450)},20)}
+function mmClose(back){root.classList.remove("mm-open");setB(false);closeT=setTimeout(()=>{mm.hidden=true},950);if(back!==false&&lastF&&lastF.focus)lastF.focus({preventScroll:true})}
+btns.forEach(b=>b.addEventListener("click",()=>{if(root.classList.contains("mm-open")){mmClose();return}b.classList.add("on");setTimeout(()=>{mmOpen();b.classList.remove("on")},380)}));bd.addEventListener("click",()=>mmClose());xb.addEventListener("click",()=>mmClose());
+tg.addEventListener("click",()=>{const o=!sub.classList.contains("on");sub.classList.toggle("on",o);tg.setAttribute("aria-expanded",o);tg.setAttribute("aria-label",o?"סגירת רשימת הקטגוריות":"פתיחת רשימת הקטגוריות")});
+addEventListener("keydown",e=>{if(!root.classList.contains("mm-open"))return;if(e.key==="Escape"){mmClose();return}
+  if(e.key==="Tab"){const f=[...mm.querySelectorAll("a[href],button")].filter(x=>x.offsetParent!==null);const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+const home=!!document.getElementById("works");
+mm.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;
+  if(!home)return; /* other pages: normal navigation */
+  const cat=a.dataset.cat,go=a.dataset.go;
+  if(cat!=null&&window.mrShow){e.preventDefault();mmClose(false);setTimeout(()=>window.mrShow(+cat,true),350);return}
+  if(go){e.preventDefault();mmClose(false);setTimeout(()=>{if(go==="top")scrollTo({top:0,behavior:"smooth"});else if(window.mrSec)window.mrSec(go);else{const el=document.getElementById(go);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}},350)}});
+}
+
+</script>
+</body>
+</html>
