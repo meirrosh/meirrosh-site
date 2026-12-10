@@ -15,7 +15,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Meir Rosh"><meta property="og:locale" content="he_IL">
 <meta property="og:title" content="אודות · מאיר ראש – טיפוגרפיה עברית, יודאיקה ואמנות"><meta property="og:description" content="מאיר ראש – למעלה מעשור בטיפוגרפיה עברית, יודאיקה ועיצוב גרפי. סטודיו בבני ברק ליצירות בהזמנה, פרוכות, הדפסים ויצירות אמנות."><meta property="og:url" content="https://meirrosh.com/about/">
 <meta property="og:image" content="https://meirrosh.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/site.css?v=019d8eab">
+<link rel="stylesheet" href="/assets/site.css?v=788610c7">
 </head>
 <body>
 <a class="skiplink" href="#main">דלג לתוכן הראשי</a>
@@ -48,11 +48,11 @@
 <div class="ptitle"><h1>אודות</h1><p>ABOUT · MEIR ROSH</p></div>
 <section class="about" id="about" aria-labelledby="aboutT">
   <div class="ab-media">
-    <div class="ab-bg" aria-hidden="true"><picture><source srcset="/about/alley.avif" type="image/avif"><img src="/about/alley.jpg" alt="" loading="lazy" decoding="async"></picture><video muted playsinline loop preload="none" data-src="/about/alley.mp4"></video></div>
+    <div class="ab-por"><picture><source srcset="/about/portrait.avif" type="image/avif"><img src="/about/portrait.jpg" alt="מאיר ראש" loading="lazy" decoding="async" width="1100" height="1100"></picture></div>
   </div>
   <div class="ab-text">
     <p class="kick">ABOUT · אודות</p>
-    <div class="ab-hi"><div class="ab-photo"><picture><source srcset="/about/me.avif" type="image/avif"><img src="/about/me.jpg" alt="מאיר ראש" loading="lazy" decoding="async" width="900" height="900"></picture></div><h2 id="aboutT">היי, נעים להכיר</h2></div>
+    <div class="ab-hi"><h2 id="aboutT">היי, נעים להכיר</h2></div>
     <div class="orn" aria-hidden="true"><b></b><i></i></div>
     <p class="lead"><b>מאיר ראש</b><span class="nmdot" aria-hidden="true"></span><b class="nmen" lang="en">MEIR ROSH</b>&nbsp; עוסק למעלה מעשור בטיפוגרפיה עברית, יודאיקה ועיצוב גרפי. בסטודיו שלי אני יוצר עבור לקוחות וקהילות בארץ ובעולם. לצד עבודות בהזמנה אני מפתח יצירות אמנות.</p>
     <p>האות העברית עומדת במרכז רבות מעבודותיי. כשאני ניגש לעצב פסוק לפרוכת או שם לספר, אני מתחיל בהבנת המשמעות. משמעות המילים והקצב שלהן מנחים אותי בבחירת סגנון האותיות הקליגרפי, ואת המקום שאני נותן לשאר היצירה ולצבע. אני אוהב במיוחד את הרגע שבו הוויזואליות של מילה מצליחה לבטא את המשמעות שלה.</p>
@@ -115,6 +115,7 @@ apply();
 
 /* ---------- about: alley video on hover ---------- */
 {
+{const A=document.querySelector("#about");if(A){if("IntersectionObserver"in window){const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){A.classList.add("in");o.disconnect()}},{threshold:.15});o.observe(A)}else A.classList.add("in")}}
 const ab=document.querySelector("#about"),v=ab&&ab.querySelector("video");let off=0;
 const ok=()=>matchMedia("(hover:hover) and (pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!document.documentElement.classList.contains("a-still");
 if(v){
