@@ -243,6 +243,7 @@ html.a-hc .ab-text p{color:#fff!important}
 .rdots button{width:9px;height:9px;padding:0;border-radius:99px;border:0;background:rgba(217,178,95,.28);cursor:pointer;transition:width .4s,background .4s}
 .rdots button[aria-current="true"]{width:26px;background:var(--gold2)}
 .rarr{display:flex;gap:6px}
+@media(max-width:700px){.rnav{display:grid;grid-template-columns:1fr auto;grid-template-areas:"dots arr" "all arr";align-items:center;row-gap:12px}.rnav .rdots{grid-area:dots;justify-self:start}.rnav .rall{grid-area:all;justify-self:start}.rnav .rarr{grid-area:arr}}
 .rarr button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(217,178,95,.4);background:transparent;color:var(--gold2);cursor:pointer;font-size:16px;line-height:1}
 .rarr button{display:grid;place-items:center;padding:0}.rarr svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rarr button:hover{background:rgba(217,178,95,.12)}
